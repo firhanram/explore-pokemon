@@ -1,0 +1,20 @@
+/*
+ * Entry stylesheet for every app: Tailwind plus the Dexlib design tokens.
+ * Import it once from an app's global CSS:
+ *   @import "@repo/tailwind-config/styles.css";
+ */
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+}

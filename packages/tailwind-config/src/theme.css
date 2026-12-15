@@ -1,0 +1,89 @@
+/*
+ * Dexlib design tokens, mirrored from the "Design System" frame and the
+ * variables in pokemon-design.pen. Keep names identical to the .pen variables
+ * so a token in the design maps 1:1 to a Tailwind utility.
+ *
+ * Default Tailwind colors and font sizes are cleared so only design-system
+ * values are available. Spacing keeps Tailwind's 4px base, which already
+ * matches the design scale (space-1 = 4px ... space-16 = 64px).
+ *
+ * `static` emits every token as a CSS variable even when no utility uses it,
+ * so runtime lookups like var(--color-type-fire) (see tokens.ts) always work.
+ */
+
+@theme static {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Neutral & accent */
+  --color-bg: #ffffff;
+  --color-surface: #f7f7f8;
+  --color-surface-strong: #efeff1;
+  --color-border: #e6e6e9;
+  --color-text-primary: #18181b;
+  --color-text-secondary: #5f5f68;
+  --color-text-tertiary: #9a9aa3;
+  --color-text-inverse: #ffffff;
+  --color-accent: #e5484d;
+  --color-accent-hover: #d13b40;
+  --color-accent-subtle: #fdeeee;
+  --color-success: #30a46c;
+  --color-warning: #e8a317;
+  --color-danger: #e5484d;
+  --color-skeleton: #f0f0f2;
+  --color-skeleton-highlight: #f8f8f9;
+
+  /* Pokémon types */
+  --color-type-normal: #a8a77a;
+  --color-type-fire: #ee8130;
+  --color-type-water: #6390f0;
+  --color-type-electric: #f2c32c;
+  --color-type-grass: #7ac74c;
+  --color-type-ice: #96d9d6;
+  --color-type-fighting: #c22e28;
+  --color-type-poison: #a33ea1;
+  --color-type-ground: #e2bf65;
+  --color-type-flying: #a98ff3;
+  --color-type-psychic: #f95587;
+  --color-type-bug: #a6b91a;
+  --color-type-rock: #b6a136;
+  --color-type-ghost: #735797;
+  --color-type-dragon: #6f35fc;
+  --color-type-dark: #705746;
+  --color-type-steel: #b7b7ce;
+  --color-type-fairy: #d685ad;
+
+  /* Berry flavors */
+  --color-flavor-spicy: #e5484d;
+  --color-flavor-dry: #4c9aff;
+  --color-flavor-sweet: #e879b9;
+  --color-flavor-bitter: #30a46c;
+  --color-flavor-sour: #e8b931;
+
+  /* Typography: Inter for UI text, JetBrains Mono for numbers, IDs and stats */
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.25rem; /* 20px */
+  --text-xl: 1.75rem; /* 28px */
+  --text-2xl: 2.5rem; /* 40px */
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* Elevation */
+  --shadow-floating: 0 4px 16px #0000001a;
+}

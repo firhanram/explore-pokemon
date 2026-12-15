@@ -10,6 +10,11 @@ catalog:
   react: 19.2.8
   react-dom: 19.2.8
 
+  # Styling
+  tailwindcss: 4.3.5
+  "@tailwindcss/postcss": 4.3.5
+  postcss: 8.5.35
+
   # Types
   "@types/node": 26.4.1
   "@types/react": 19.2.18

@@ -9,6 +9,7 @@ A Turborepo + pnpm monorepo.
 - `pokemon`: a [Next.js](https://nextjs.org/) app (port 3000)
 - `berries`: a [Next.js](https://nextjs.org/) app (port 3001)
 - `@repo/ui`: a stub React component library shared by both apps
+- `@repo/tailwind-config`: Tailwind CSS v4 setup and the Dexlib design tokens (`src/theme.css`), mirrored from `pokemon-design.pen`
 - `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
 
 Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
@@ -22,6 +23,7 @@ Versions of shared dependencies (React, Next.js, TypeScript, `@types/*`, Biome, 
 ### Utilities
 
 - [TypeScript](https://www.typescriptlang.org/) for static type checking
+- [Tailwind CSS](https://tailwindcss.com/) v4 for styling; tokens such as `bg-surface`, `text-text-secondary`, `rounded-md` and `font-mono` come from `@repo/tailwind-config`
 - [Biome](https://biomejs.dev/) for linting and formatting (`pnpm lint`, `pnpm format`), configured in [`biome.json`](./biome.json)
 
 ### Build
