@@ -10,6 +10,8 @@ A Turborepo + pnpm monorepo.
 - `berries`: a [Next.js](https://nextjs.org/) app (port 3001)
 - `@repo/ui`: a stub React component library shared by both apps
 - `@repo/tailwind-config`: Tailwind CSS v4 setup and the Dexlib design tokens (`src/theme.css`), mirrored from `pokemon-design.pen`
+- `@repo/config`: shared runtime config, e.g. `POKEAPI_BASE_URL` from `@repo/config/api`
+- `@repo/query`: the shared TanStack Query `QueryProvider` (`@repo/query/provider`); pass `config` to override the default `QueryClient` options, or `client` to supply your own
 - `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
 
 Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
@@ -48,7 +50,7 @@ Rules:
 - `app/` imports from `features/`; a feature never imports from `app/`.
 - A feature doesn't reach into another feature's internals. If two pages need the same code (e.g. a shared type or query key), move it to `src/shared/` (app-wide) or to a `packages/*` workspace (cross-app, e.g. `@repo/ui`).
 - Import with the `@/*` alias, which maps to `src/*`: `import { TypeList } from "@/features/list/components/type-list"`.
-- Data fetching goes in `hooks/queries` / `hooks/mutations` backed by `api/`, never inline in components.
+- Data fetching goes in `hooks/queries` / `hooks/mutations` backed by `api/`, never inline in components. Each app's root layout wraps the tree in `QueryProvider` from `@repo/query/provider`, and fetchers build URLs from `POKEAPI_BASE_URL` in `@repo/config/api`.
 
 Current features:
 

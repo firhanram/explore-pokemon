@@ -1,3 +1,4 @@
+import { QueryProvider } from "@repo/query/provider";
 import { Navbar } from "@repo/ui/navbar";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
@@ -25,8 +26,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body>
-        <Navbar active="pokemon" />
-        {children}
+        <QueryProvider>
+          <Navbar active="pokemon" />
+          {children}
+        </QueryProvider>
       </body>
     </html>
   );
