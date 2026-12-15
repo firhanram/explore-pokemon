@@ -10,6 +10,9 @@ catalog:
   react: 19.2.8
   react-dom: 19.2.8
 
+  # Data fetching
+  "@tanstack/react-query": 5.108.7
+
   # Styling
   tailwindcss: 4.3.5
   "@tailwindcss/postcss": 4.3.5
