@@ -10,8 +10,10 @@
     "check-types": {
       "dependsOn": ["^check-types"]
     },
-    "//#format-and-lint": {},
-    "//#format-and-lint:fix": {
+    "lint": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.json"]
+    },
+    "format": {
       "cache": false
     },
     "dev": {
