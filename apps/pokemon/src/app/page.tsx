@@ -1,20 +1,18 @@
-import { TypeList } from "@/features/list/components/type-list";
+import { createQueryClient } from "@repo/query/client";
+import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { PokemonList } from "@/features/list/components/pokemon-list";
+import { pokemonListQueryOptions } from "@/features/list/hooks/queries/use-pokemon-list-query";
 
-export default function Home() {
+export default async function Home() {
+  const queryClient = createQueryClient();
+  // A failed prefetch is not dehydrated, so the client retries and shows the error state.
+  await queryClient.prefetchInfiniteQuery(pokemonListQueryOptions());
+
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-16">
-      <header className="flex flex-col gap-2">
-        <h1 className="font-semibold text-xl tracking-[-0.5px]">
-          Pokémon Library
-        </h1>
-        <p className="text-sm text-text-secondary">
-          Get started by editing{" "}
-          <code className="font-mono text-xs">
-            apps/pokemon/src/app/page.tsx
-          </code>
-        </p>
-      </header>
-      <TypeList />
+    <main className="mx-auto w-full max-w-[1440px] px-6 sm:px-16">
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <PokemonList />
+      </HydrationBoundary>
     </main>
   );
 }

@@ -4,12 +4,12 @@ import type {
   PokemonListResponse,
 } from "@/features/list/types/pokemon-list";
 
-export const DEFAULT_POKEMON_LIST_LIMIT = 20;
+export const DEFAULT_POKEMON_LIST_LIMIT = 15;
 
 export const pokemonListKeys = {
   all: ["pokemon", "list"] as const,
-  page: (params: PokemonListParams) =>
-    [...pokemonListKeys.all, params] as const,
+  infinite: (pageSize: number) =>
+    [...pokemonListKeys.all, "infinite", { pageSize }] as const,
 };
 
 export async function fetchPokemonList(

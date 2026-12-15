@@ -2,6 +2,13 @@ const BERRIES_URL = process.env.BERRIES_URL ?? "http://localhost:3001";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    remotePatterns: [
+      new URL(
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/**",
+      ),
+    ],
+  },
   async rewrites() {
     return [
       {

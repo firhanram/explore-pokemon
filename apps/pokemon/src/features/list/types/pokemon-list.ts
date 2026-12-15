@@ -1,7 +1,4 @@
-export type NamedApiResource = {
-  name: string;
-  url: string;
-};
+import type { NamedApiResource } from "@/shared/types/pokeapi";
 
 export type PokemonListResponse = {
   count: number;
