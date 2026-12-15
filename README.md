@@ -1,36 +1,28 @@
-# Turborepo starter
+# explore-pokemon
 
-This Turborepo starter is maintained by the Turborepo core team.
-
-## Using this example
-
-Run the following command:
-
-```sh
-npx create-turbo@latest
-```
+A Turborepo + pnpm monorepo.
 
 ## What's inside?
 
-This Turborepo includes the following packages/apps:
-
 ### Apps and Packages
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
+- `pokemon`: a [Next.js](https://nextjs.org/) app (port 3000)
+- `berries`: a [Next.js](https://nextjs.org/) app (port 3001)
+- `@repo/ui`: a stub React component library shared by both apps
 - `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
 
 Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
 
+### Shared dependencies
+
+Versions of shared dependencies (React, Next.js, TypeScript, `@types/*`, Biome, Turbo) live in the
+`catalog` in [`pnpm-workspace.yaml`](./pnpm-workspace.yaml). Packages reference them with
+`"<name>": "catalog:"`; bump a version there to upgrade it everywhere.
+
 ### Utilities
 
-This Turborepo has some additional tools already setup for you:
-
 - [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+- [Biome](https://biomejs.dev/) for linting and formatting (`pnpm lint`, `pnpm format`), configured in [`biome.json`](./biome.json)
 
 ### Build
 
@@ -57,15 +49,15 @@ You can build a specific package by using a [filter](https://turborepo.dev/docs/
 With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
 
 ```sh
-turbo build --filter=docs
+turbo build --filter=berries
 ```
 
 Without global `turbo`:
 
 ```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+npx turbo build --filter=berries
+pnpm exec turbo build --filter=berries
+pnpm exec turbo build --filter=berries
 ```
 
 ### Develop
@@ -93,15 +85,15 @@ You can develop a specific package by using a [filter](https://turborepo.dev/doc
 With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
 
 ```sh
-turbo dev --filter=web
+turbo dev --filter=pokemon
 ```
 
 Without global `turbo`:
 
 ```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+npx turbo dev --filter=pokemon
+pnpm exec turbo dev --filter=pokemon
+pnpm exec turbo dev --filter=pokemon
 ```
 
 ### Remote Caching
