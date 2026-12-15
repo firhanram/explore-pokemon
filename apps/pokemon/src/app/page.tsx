@@ -1,5 +1,5 @@
-import { pokemonTypeColor, pokemonTypes } from "@repo/tailwind-config/tokens";
 import { Button } from "@repo/ui/button";
+import { TypeList } from "@/features/list/components/type-list";
 
 export default function Home() {
   return (
@@ -10,20 +10,12 @@ export default function Home() {
         </h1>
         <p className="text-sm text-text-secondary">
           Get started by editing{" "}
-          <code className="font-mono text-xs">apps/pokemon/app/page.tsx</code>
+          <code className="font-mono text-xs">
+            apps/pokemon/src/app/page.tsx
+          </code>
         </p>
       </header>
-      <ul className="flex flex-wrap gap-2">
-        {pokemonTypes.map((type) => (
-          <li
-            key={type}
-            className="rounded-full px-3 py-1 font-medium text-text-inverse text-xs capitalize"
-            style={{ backgroundColor: pokemonTypeColor[type] }}
-          >
-            {type}
-          </li>
-        ))}
-      </ul>
+      <TypeList />
       <Button
         appName="pokemon"
         className="w-fit rounded-md bg-accent px-4 py-2 font-medium text-sm text-text-inverse hover:bg-accent-hover"
