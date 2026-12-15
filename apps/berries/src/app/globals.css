@@ -1,4 +1,4 @@
 @import "@repo/tailwind-config/styles.css";
 
 /* Scan shared UI components for class names too. */
-@source "../../../packages/ui/src";
+@source "../../../../packages/ui/src";
