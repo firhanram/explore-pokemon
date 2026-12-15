@@ -1,20 +1,12 @@
 "use client";
 
 import {
-  QueryClient,
+  type QueryClient,
   type QueryClientConfig,
   QueryClientProvider,
 } from "@tanstack/react-query";
 import { type ReactNode, useState } from "react";
-
-export const defaultQueryClientConfig: QueryClientConfig = {
-  defaultOptions: {
-    queries: {
-      // Without this, data prefetched on the server is refetched immediately on the client.
-      staleTime: 60 * 1000,
-    },
-  },
-};
+import { createQueryClient } from "./client";
 
 export type QueryProviderProps = {
   children: ReactNode;
@@ -26,25 +18,6 @@ export type QueryProviderProps = {
   /** Use an existing client instead of creating one; `config` is then ignored. */
   client?: QueryClient;
 };
-
-function createQueryClient(config: QueryClientConfig = {}) {
-  return new QueryClient({
-    ...defaultQueryClientConfig,
-    ...config,
-    defaultOptions: {
-      ...defaultQueryClientConfig.defaultOptions,
-      ...config.defaultOptions,
-      queries: {
-        ...defaultQueryClientConfig.defaultOptions?.queries,
-        ...config.defaultOptions?.queries,
-      },
-      mutations: {
-        ...defaultQueryClientConfig.defaultOptions?.mutations,
-        ...config.defaultOptions?.mutations,
-      },
-    },
-  });
-}
 
 export function QueryProvider({
   children,

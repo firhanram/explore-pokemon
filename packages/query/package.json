@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "exports": {
+    "./client": "./src/client.ts",
     "./provider": "./src/provider.tsx"
   },
   "scripts": {
