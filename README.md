@@ -11,7 +11,7 @@ A Turborepo + pnpm monorepo.
 - `@repo/ui`: React components shared by both apps, built from the design's components: `button`, `badge`, `item-card` (library card and its skeleton), `stat-row`, `skeleton`, `error-state`, `page-header`, `back-link`, `navbar`. Icons come from `lucide-react`; `back-link` uses `next/link`, so `next` is a peer dependency
 - `@repo/tailwind-config`: Tailwind CSS v4 setup and the Dexlib design tokens (`src/theme.css`), mirrored from `pokemon-design.pen`. The palette is monochrome: status colors (`success`, `warning`, `danger`) are for messages only
 - `@repo/config`: shared runtime config, e.g. `POKEAPI_BASE_URL` from `@repo/config/api`
-- `@repo/query`: the shared TanStack Query `QueryProvider` (`@repo/query/provider`); pass `config` to override the default `QueryClient` options, or `client` to supply your own. `createQueryClient` (`@repo/query/client`) makes a client with the same defaults, for prefetching in Server Components
+- `@repo/query`: the shared TanStack Query `QueryProvider` (`@repo/query/provider`); pass `config` to override the default `QueryClient` options, or `client` to supply your own. `createQueryClient` (`@repo/query/client`) makes a client with the same defaults, for prefetching in Server Components. Start the prefetch without awaiting it and wrap the page in `CacheFirstHydrationBoundary` (`@repo/query/hydration-boundary`) plus a `<Suspense>` with the skeleton, not a `loading.tsx`: pages the browser already has data for then show at once
 - `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
 
 Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).

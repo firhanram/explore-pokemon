@@ -5,6 +5,7 @@
   "private": true,
   "exports": {
     "./client": "./src/client.ts",
+    "./hydration-boundary": "./src/hydration-boundary.tsx",
     "./provider": "./src/provider.tsx"
   },
   "scripts": {
