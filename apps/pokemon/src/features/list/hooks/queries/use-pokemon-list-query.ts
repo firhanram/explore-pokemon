@@ -1,4 +1,7 @@
-import { infiniteQueryOptions, useInfiniteQuery } from "@tanstack/react-query";
+import {
+  infiniteQueryOptions,
+  useSuspenseInfiniteQuery,
+} from "@tanstack/react-query";
 import {
   DEFAULT_POKEMON_LIST_LIMIT,
   fetchPokemonList,
@@ -6,7 +9,6 @@ import {
 } from "@/features/list/api/pokemon-list";
 import { toPokemonListItem } from "@/features/list/utils/pokemon-list-item";
 
-/** Shared by the server prefetch and the client hook so their cache keys match. */
 export function pokemonListQueryOptions(pageSize = DEFAULT_POKEMON_LIST_LIMIT) {
   return infiniteQueryOptions({
     queryKey: pokemonListKeys.infinite(pageSize),
@@ -23,5 +25,5 @@ export function pokemonListQueryOptions(pageSize = DEFAULT_POKEMON_LIST_LIMIT) {
 }
 
 export function usePokemonListQuery(pageSize?: number) {
-  return useInfiniteQuery(pokemonListQueryOptions(pageSize));
+  return useSuspenseInfiniteQuery(pokemonListQueryOptions(pageSize));
 }

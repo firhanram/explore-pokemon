@@ -1,46 +1,21 @@
 "use client";
 
 import { Button } from "@repo/ui/button";
-import { ErrorState } from "@repo/ui/error-state";
 import { PageHeader } from "@repo/ui/page-header";
 import { PokemonCard } from "@/features/list/components/pokemon-card";
 import { PokemonGrid } from "@/features/list/components/pokemon-grid";
-import {
-  PokemonListGridSkeleton,
-  PokemonListSkeleton,
-} from "@/features/list/components/pokemon-list-skeleton";
+import { PokemonListGridSkeleton } from "@/features/list/components/pokemon-list-skeleton";
 import { usePokemonListQuery } from "@/features/list/hooks/queries/use-pokemon-list-query";
 import { formatCount } from "@/shared/utils/pokemon";
 
 export function PokemonList() {
   const {
     data,
-    isPending,
-    isLoadingError,
-    refetch,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
     isFetchNextPageError,
   } = usePokemonListQuery();
-
-  if (isPending) {
-    return <PokemonListSkeleton />;
-  }
-
-  if (isLoadingError) {
-    return (
-      <>
-        <PageHeader title="Pokémon" />
-        <ErrorState
-          className="mt-6 mb-30 rounded-lg border border-border"
-          title="Couldn't load Pokémon"
-          description="Check your connection and try again."
-          onRetry={() => refetch()}
-        />
-      </>
-    );
-  }
 
   const { count, items } = data;
 

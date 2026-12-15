@@ -1,40 +1,17 @@
 "use client";
 
 import { Badge } from "@repo/ui/badge";
-import { ErrorState } from "@repo/ui/error-state";
 import { StatRow } from "@repo/ui/stat-row";
-import { PokemonNotFoundError } from "@/features/detail/api/pokemon-detail";
 import { PokemonArtwork } from "@/features/detail/components/pokemon-artwork";
-import { PokemonDetailSkeleton } from "@/features/detail/components/pokemon-detail-skeleton";
 import { PokemonNotFound } from "@/features/detail/components/pokemon-not-found";
 import { usePokemonDetailQuery } from "@/features/detail/hooks/queries/use-pokemon-detail-query";
 import { MAX_BASE_STAT } from "@/features/detail/utils/pokemon-detail";
 
 export function PokemonDetail({ name }: { name: string }) {
-  const {
-    data: pokemon,
-    isPending,
-    error,
-    refetch,
-  } = usePokemonDetailQuery(name);
+  const { data: pokemon } = usePokemonDetailQuery(name);
 
-  if (isPending) {
-    return <PokemonDetailSkeleton />;
-  }
-
-  if (error instanceof PokemonNotFoundError) {
+  if (!pokemon) {
     return <PokemonNotFound name={name} />;
-  }
-
-  if (error) {
-    return (
-      <ErrorState
-        className="mt-8 mb-30 rounded-lg border border-border"
-        title="Couldn't load Pokémon"
-        description="Check your connection and try again."
-        onRetry={() => refetch()}
-      />
-    );
   }
 
   return (

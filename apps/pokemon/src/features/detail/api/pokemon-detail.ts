@@ -9,13 +9,6 @@ import {
   toPokemonDetail,
 } from "@/features/detail/utils/pokemon-detail";
 
-export class PokemonNotFoundError extends Error {
-  constructor(name: string) {
-    super(`No Pokémon named "${name}"`);
-    this.name = "PokemonNotFoundError";
-  }
-}
-
 export const pokemonDetailKeys = {
   all: ["pokemon", "detail"] as const,
   byName: (name: string) => [...pokemonDetailKeys.all, name] as const,
@@ -27,7 +20,7 @@ async function fetchPokemon(name: string, signal?: AbortSignal) {
     { signal },
   );
   if (response.status === 404) {
-    throw new PokemonNotFoundError(name);
+    return null;
   }
   if (!response.ok) {
     throw new Error(
@@ -48,12 +41,15 @@ async function fetchAbilityDescription(url: string, signal?: AbortSignal) {
   }
 }
 
-/** Accepts a PokeAPI name or id. Throws `PokemonNotFoundError` on 404. */
+/** Not found is `null`, not an error: errors streamed from the server reach the browser redacted. */
 export async function fetchPokemonDetail(
   name: string,
   signal?: AbortSignal,
-): Promise<PokemonDetail> {
+): Promise<PokemonDetail | null> {
   const pokemon = await fetchPokemon(name, signal);
+  if (!pokemon) {
+    return null;
+  }
   const descriptions = await Promise.all(
     pokemon.abilities.map(({ ability }) =>
       fetchAbilityDescription(ability.url, signal),
