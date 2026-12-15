@@ -14,6 +14,49 @@ A Turborepo + pnpm monorepo.
 
 Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
 
+### App structure
+
+The repo follows **separation of concerns (SoC)**, and every app under `apps/` is organized **by feature, one feature per page** — not by file type.
+Everything a page needs lives in its feature folder; the Next.js `app/` directory only declares routes and renders the feature.
+
+```
+apps/<app>/src/
+├── app/                      # Next.js routes, layouts, global CSS — thin, no business logic
+│   ├── page.tsx              # route "/"    → renders features/list
+│   └── add/page.tsx          # route "/add" → renders features/add
+└── features/
+    ├── list/                 # the list page
+    │   ├── components/
+    │   ├── hooks/
+    │   │   └── queries/      # TanStack Query read hooks (useXxxQuery)
+    │   ├── api/              # fetchers and query keys
+    │   ├── types/
+    │   └── utils/
+    └── add/                  # the add page
+        ├── components/
+        ├── hooks/
+        │   └── mutations/    # TanStack Query write hooks (useXxxMutation)
+        ├── api/
+        ├── types/
+        └── utils/
+```
+
+Rules:
+
+- One feature folder per page, named after the page (`list`, `add`, …). A new page means a new route in `app/` and a new folder in `features/`.
+- Create only the subfolders a feature needs; don't add empty ones.
+- `app/` imports from `features/`; a feature never imports from `app/`.
+- A feature doesn't reach into another feature's internals. If two pages need the same code (e.g. a shared type or query key), move it to `src/shared/` (app-wide) or to a `packages/*` workspace (cross-app, e.g. `@repo/ui`).
+- Import with the `@/*` alias, which maps to `src/*`: `import { TypeList } from "@/features/list/components/type-list"`.
+- Data fetching goes in `hooks/queries` / `hooks/mutations` backed by `api/`, never inline in components.
+
+Current features:
+
+| App       | Feature | Route      | What it does                    |
+| --------- | ------- | ---------- | ------------------------------- |
+| `pokemon` | `list`  | `/`        | Lists Pokémon types with colors |
+| `berries` | `list`  | `/berries` | Lists berry flavors with colors |
+
 ### Shared dependencies
 
 Versions of shared dependencies (React, Next.js, TypeScript, `@types/*`, Biome, Turbo) live in the
