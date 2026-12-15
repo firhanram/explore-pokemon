@@ -8,10 +8,10 @@ A Turborepo + pnpm monorepo.
 
 - `pokemon`: a [Next.js](https://nextjs.org/) app (port 3000)
 - `berries`: a [Next.js](https://nextjs.org/) app (port 3001)
-- `@repo/ui`: a stub React component library shared by both apps
-- `@repo/tailwind-config`: Tailwind CSS v4 setup and the Dexlib design tokens (`src/theme.css`), mirrored from `pokemon-design.pen`
+- `@repo/ui`: React components shared by both apps, built from the design's components: `button`, `badge`, `item-card` (library card and its skeleton), `stat-row`, `skeleton`, `error-state`, `page-header`, `back-link`, `navbar`. Icons come from `lucide-react`; `back-link` uses `next/link`, so `next` is a peer dependency
+- `@repo/tailwind-config`: Tailwind CSS v4 setup and the Dexlib design tokens (`src/theme.css`), mirrored from `pokemon-design.pen`. The palette is monochrome: status colors (`success`, `warning`, `danger`) are for messages only
 - `@repo/config`: shared runtime config, e.g. `POKEAPI_BASE_URL` from `@repo/config/api`
-- `@repo/query`: the shared TanStack Query `QueryProvider` (`@repo/query/provider`); pass `config` to override the default `QueryClient` options, or `client` to supply your own
+- `@repo/query`: the shared TanStack Query `QueryProvider` (`@repo/query/provider`); pass `config` to override the default `QueryClient` options, or `client` to supply your own. `createQueryClient` (`@repo/query/client`) makes a client with the same defaults, for prefetching in Server Components
 - `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
 
 Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
@@ -56,8 +56,9 @@ Current features:
 
 | App       | Feature | Route      | What it does                    |
 | --------- | ------- | ---------- | ------------------------------- |
-| `pokemon` | `list`  | `/`        | Lists Pokémon types with colors |
-| `berries` | `list`  | `/berries` | Lists berry flavors with colors |
+| `pokemon` | `list`  | `/`        | Pokémon library: prefetched on the server, "Load more" pagination, skeleton and error states |
+| `pokemon` | `detail` | `/pokemon/[name]` | One Pokémon: artwork, types, abilities, base stats; prefetched on the server, with skeleton, not-found and error states |
+| `berries` | `list`  | `/berries` | Placeholder page                |
 
 ### Shared dependencies
 
