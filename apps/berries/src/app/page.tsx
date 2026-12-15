@@ -1,5 +1,3 @@
-import { FlavorList } from "@/features/list/components/flavor-list";
-
 export default function Home() {
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-16">
@@ -14,7 +12,6 @@ export default function Home() {
           </code>
         </p>
       </header>
-      <FlavorList />
     </main>
   );
 }
