@@ -18,6 +18,9 @@ catalog:
   "@tailwindcss/postcss": 4.3.5
   postcss: 8.5.35
 
+  # Icons
+  lucide-react: 1.90.0
+
   # Types
   "@types/node": 26.4.1
   "@types/react": 19.2.18

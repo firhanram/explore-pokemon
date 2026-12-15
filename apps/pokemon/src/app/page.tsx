@@ -1,4 +1,3 @@
-import { Button } from "@repo/ui/button";
 import { TypeList } from "@/features/list/components/type-list";
 
 export default function Home() {
@@ -16,12 +15,6 @@ export default function Home() {
         </p>
       </header>
       <TypeList />
-      <Button
-        appName="pokemon"
-        className="w-fit rounded-md bg-accent px-4 py-2 font-medium text-sm text-text-inverse hover:bg-accent-hover"
-      >
-        Open alert
-      </Button>
     </main>
   );
 }
