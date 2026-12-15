@@ -5,12 +5,10 @@ import { Button } from "./button";
 interface ErrorStateProps {
   title: string;
   description?: string;
-  /** Defaults to a cloud-off icon. */
   icon?: ReactNode;
-  /** Renders a "Try again" button. Ignored when `action` is set. */
+  /** Ignored when `action` is set. */
   onRetry?: () => void;
   retryLabel?: string;
-  /** Replaces the retry button, e.g. a link back to the list. */
   action?: ReactNode;
   className?: string;
 }

@@ -2,10 +2,8 @@ import type { ReactNode } from "react";
 import { Skeleton } from "./skeleton";
 
 interface ItemCardProps {
-  /** Already formatted, e.g. "#0001". */
   number: string;
   name: string;
-  /** Shown in the art area when there is no `image`. */
   placeholderIcon: ReactNode;
   image?: ReactNode;
 }

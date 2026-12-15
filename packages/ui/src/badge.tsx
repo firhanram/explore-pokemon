@@ -9,7 +9,6 @@ const sizeClassName: Record<BadgeSize, string> = {
 
 interface BadgeProps {
   children: ReactNode;
-  /** `md` for types and flavors, `sm` for inline tags such as "Hidden". */
   size?: BadgeSize;
 }
 

@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 interface PageHeaderProps {
   title: string;
-  /** Text or a skeleton line while the data behind it loads. */
   description?: ReactNode;
   actions?: ReactNode;
 }

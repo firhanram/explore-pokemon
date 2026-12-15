@@ -7,7 +7,6 @@ const variantClassName: Record<ButtonVariant, string> = {
   secondary: "border border-border bg-bg text-text-primary hover:bg-surface",
 };
 
-/** For links that look like a button, e.g. `<Link className={buttonClassName("secondary")}>`. */
 export function buttonClassName(variant: ButtonVariant = "primary") {
   return `inline-flex w-fit items-center gap-2 rounded-md px-[18px] py-2.5 font-semibold text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0 ${variantClassName[variant]}`;
 }
