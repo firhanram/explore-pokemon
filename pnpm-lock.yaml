@@ -108,6 +108,9 @@ importers:
       '@repo/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@repo/hooks':
+        specifier: workspace:*
+        version: link:../../packages/hooks
       '@repo/tailwind-config':
         specifier: workspace:*
         version: link:../../packages/tailwind-config

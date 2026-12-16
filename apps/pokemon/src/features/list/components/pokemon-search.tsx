@@ -1,9 +1,13 @@
 "use client";
 
+import { useSearch } from "@repo/hooks/use-search";
 import { Input } from "@repo/ui/input";
 import { Search, X } from "lucide-react";
 import { useRef } from "react";
-import { usePokemonSearch } from "@/features/list/hooks/use-pokemon-search";
+import {
+  POKEMON_SEARCH_PARAM,
+  validatePokemonSearch,
+} from "@/features/list/utils/pokemon-search";
 
 const inputProps = {
   type: "text",
@@ -24,7 +28,10 @@ export function PokemonSearchFallback() {
 }
 
 export function PokemonSearch() {
-  const { value, error, change, submit, clear } = usePokemonSearch();
+  const { value, error, change, submit, clear } = useSearch({
+    param: POKEMON_SEARCH_PARAM,
+    validate: validatePokemonSearch,
+  });
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
