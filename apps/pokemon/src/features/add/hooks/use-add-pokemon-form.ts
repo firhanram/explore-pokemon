@@ -1,5 +1,6 @@
 "use client";
 
+import { countFieldErrors, getSaveAlert } from "@repo/form/form-errors";
 import {
   mergeForm,
   useForm,
@@ -15,8 +16,6 @@ import {
 import { addPokemon } from "@/features/add/actions/add-pokemon";
 import {
   addPokemonFormOptions,
-  countFieldErrors,
-  getSaveAlert,
   initialAddPokemonState,
 } from "@/features/add/utils/add-pokemon-form";
 import { addPokemonSchema } from "@/features/add/utils/add-pokemon-schema";
@@ -78,6 +77,7 @@ export function useAddPokemonForm() {
       return null;
     }
     return getSaveAlert({
+      subject: "Pokémon",
       formError: typeof formError === "string" ? formError : undefined,
       invalidFieldCount: countFieldErrors(formState.fieldMeta),
     });

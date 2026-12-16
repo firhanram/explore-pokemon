@@ -1,8 +1,12 @@
 "use client";
 
+import { getFieldError } from "@repo/form/form-errors";
 import { Alert } from "@repo/ui/alert";
 import { Button, buttonClassName } from "@repo/ui/button";
+import { FormField } from "@repo/ui/form-field";
+import { FormSection } from "@repo/ui/form-section";
 import { Input } from "@repo/ui/input";
+import { StatInput } from "@repo/ui/stat-input";
 import { CircleAlert, Plus } from "lucide-react";
 import Link from "next/link";
 import {
@@ -10,17 +14,12 @@ import {
   HiddenCheckbox,
 } from "@/features/add/components/ability-row";
 import { AddedPokemon } from "@/features/add/components/added-pokemon";
-import { FormField } from "@/features/add/components/form-field";
-import { FormSection } from "@/features/add/components/form-section";
-import { StatField } from "@/features/add/components/stat-field";
 import { TypePicker } from "@/features/add/components/type-picker";
 import { useAddPokemonForm } from "@/features/add/hooks/use-add-pokemon-form";
 import {
   canPickType,
   emptyAbility,
-  getFieldError,
   getStatFieldName,
-  getStatPercent,
   pokemonTypeOptions,
   sumStats,
   toggleType,
@@ -184,13 +183,13 @@ export function AddPokemonForm() {
           {POKEMON_STATS.map(({ key, label }) => (
             <form.Field key={key} name={getStatFieldName(key)}>
               {(field) => (
-                <StatField
+                <StatInput
                   id={fieldId(field.name)}
                   name={field.name}
                   label={label}
                   value={field.state.value}
+                  min={1}
                   max={MAX_BASE_STAT}
-                  percent={getStatPercent(field.state.value)}
                   onChange={field.handleChange}
                   onBlur={field.handleBlur}
                   error={getFieldError(field.state.meta)}

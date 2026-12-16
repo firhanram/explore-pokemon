@@ -1,6 +1,10 @@
 "use server";
 
 import {
+  type FormValidationError,
+  toFormValidationError,
+} from "@repo/form/form-errors";
+import {
   createServerValidate,
   ServerValidateError,
 } from "@tanstack/react-form-nextjs";
@@ -9,8 +13,6 @@ import type { AddPokemonState } from "@/features/add/types/add-pokemon";
 import {
   addPokemonFormDataInfo,
   addPokemonFormOptions,
-  type FormValidationError,
-  toFormValidationError,
   toNewPokemon,
 } from "@/features/add/utils/add-pokemon-form";
 import { addPokemonSchema } from "@/features/add/utils/add-pokemon-schema";

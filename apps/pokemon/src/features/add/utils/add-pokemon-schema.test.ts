@@ -1,5 +1,5 @@
+import { toFormValidationError } from "@repo/form/form-errors";
 import { describe, expect, it } from "vitest";
-import { toFormValidationError } from "@/features/add/utils/add-pokemon-form";
 import { addPokemonSchema } from "@/features/add/utils/add-pokemon-schema";
 
 const valid = {

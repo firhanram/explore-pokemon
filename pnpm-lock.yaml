@@ -129,6 +129,9 @@ importers:
       '@repo/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@repo/form':
+        specifier: workspace:*
+        version: link:../../packages/form
       '@repo/hooks':
         specifier: workspace:*
         version: link:../../packages/hooks
