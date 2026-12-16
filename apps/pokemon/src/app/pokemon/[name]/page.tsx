@@ -1,11 +1,9 @@
-import { createQueryClient } from "@repo/query/client";
-import { CacheFirstHydrationBoundary } from "@repo/query/hydration-boundary";
-import { dehydrate } from "@tanstack/react-query";
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { getPokemonDetail } from "@/features/detail/api/pokemon-detail";
 import { PokemonDetail } from "@/features/detail/components/pokemon-detail";
 import { PokemonDetailSkeleton } from "@/features/detail/components/pokemon-detail-skeleton";
-import { pokemonDetailQueryOptions } from "@/features/detail/hooks/queries/use-pokemon-detail-query";
+import { PokemonNotFound } from "@/features/detail/components/pokemon-not-found";
 import { formatPokemonName } from "@/shared/utils/pokemon";
 
 type Props = {
@@ -17,16 +15,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${formatPokemonName(decodeURIComponent(name))} · Pokémon` };
 }
 
-export default async function PokemonDetailPage({ params }: Props) {
+async function PokemonDetailContent({ params }: Props) {
   const { name } = await params;
-  const queryClient = createQueryClient();
-  void queryClient.prefetchQuery(pokemonDetailQueryOptions(name));
+  const pokemon = await getPokemonDetail(name);
 
+  if (!pokemon) {
+    return <PokemonNotFound name={name} />;
+  }
+  return <PokemonDetail pokemon={pokemon} />;
+}
+
+export default function PokemonDetailPage({ params }: Props) {
   return (
-    <CacheFirstHydrationBoundary state={dehydrate(queryClient)}>
-      <Suspense fallback={<PokemonDetailSkeleton />}>
-        <PokemonDetail name={name} />
-      </Suspense>
-    </CacheFirstHydrationBoundary>
+    <Suspense fallback={<PokemonDetailSkeleton />}>
+      <PokemonDetailContent params={params} />
+    </Suspense>
   );
 }

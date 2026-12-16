@@ -1,23 +1,33 @@
-import { createQueryClient } from "@repo/query/client";
-import { CacheFirstHydrationBoundary } from "@repo/query/hydration-boundary";
-import { dehydrate } from "@tanstack/react-query";
+import { parsePageParam } from "@repo/ui/pagination";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { getPokemonList } from "@/features/list/api/pokemon-list";
 import { PokemonList } from "@/features/list/components/pokemon-list";
 import { PokemonListSkeleton } from "@/features/list/components/pokemon-list-skeleton";
-import { pokemonListQueryOptions } from "@/features/list/hooks/queries/use-pokemon-list-query";
+import { DEFAULT_POKEMON_LIST_LIMIT } from "@/features/list/constants";
 
-export default function Home() {
-  const queryClient = createQueryClient();
-  // Not awaited, and no loading.tsx: either would show a loading screen even when the browser has the data cached.
-  void queryClient.prefetchInfiniteQuery(pokemonListQueryOptions());
+async function PokemonListPage({ searchParams }: PageProps<"/">) {
+  const page = parsePageParam((await searchParams).page);
+  const list = await getPokemonList({ page });
 
+  if (page > list.totalPages && list.totalPages > 0) {
+    redirect(`/?page=${list.totalPages}`);
+  }
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-6 sm:px-16">
-      <CacheFirstHydrationBoundary state={dehydrate(queryClient)}>
-        <Suspense fallback={<PokemonListSkeleton />}>
-          <PokemonList />
-        </Suspense>
-      </CacheFirstHydrationBoundary>
+    <PokemonList
+      list={list}
+      page={page}
+      pageSize={DEFAULT_POKEMON_LIST_LIMIT}
+    />
+  );
+}
+
+export default function Home(props: PageProps<"/">) {
+  return (
+    <main className="mx-auto w-full max-w-360 px-6 sm:px-16">
+      <Suspense fallback={<PokemonListSkeleton />}>
+        <PokemonListPage {...props} />
+      </Suspense>
     </main>
   );
 }

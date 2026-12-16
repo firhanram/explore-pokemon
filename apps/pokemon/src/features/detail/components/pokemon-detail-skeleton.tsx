@@ -11,7 +11,7 @@ export function PokemonDetailSkeleton() {
     >
       <Skeleton
         shimmer
-        className="aspect-[560/520] w-full rounded-lg lg:w-140 lg:shrink-0"
+        className="aspect-560/520 w-full rounded-lg lg:w-140 lg:shrink-0"
       />
       <div className="flex flex-1 flex-col gap-10 pt-2">
         <div className="flex flex-col gap-4">

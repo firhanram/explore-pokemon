@@ -1,19 +1,10 @@
-"use client";
-
 import { Badge } from "@repo/ui/badge";
 import { StatRow } from "@repo/ui/stat-row";
 import { PokemonArtwork } from "@/features/detail/components/pokemon-artwork";
-import { PokemonNotFound } from "@/features/detail/components/pokemon-not-found";
-import { usePokemonDetailQuery } from "@/features/detail/hooks/queries/use-pokemon-detail-query";
+import type { PokemonDetail as PokemonDetailData } from "@/features/detail/types/pokemon-detail";
 import { MAX_BASE_STAT } from "@/features/detail/utils/pokemon-detail";
 
-export function PokemonDetail({ name }: { name: string }) {
-  const { data: pokemon } = usePokemonDetailQuery(name);
-
-  if (!pokemon) {
-    return <PokemonNotFound name={name} />;
-  }
-
+export function PokemonDetail({ pokemon }: { pokemon: PokemonDetailData }) {
   return (
     <article className="flex flex-col gap-16 pt-8 pb-20 lg:flex-row">
       <PokemonArtwork src={pokemon.artworkUrl} />

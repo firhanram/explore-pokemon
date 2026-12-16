@@ -2,6 +2,7 @@ const BERRIES_URL = process.env.BERRIES_URL ?? "http://localhost:3001";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  cacheComponents: true,
   images: {
     remotePatterns: [
       new URL(

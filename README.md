@@ -8,10 +8,9 @@ A Turborepo + pnpm monorepo.
 
 - `pokemon`: a [Next.js](https://nextjs.org/) app (port 3000)
 - `berries`: a [Next.js](https://nextjs.org/) app (port 3001)
-- `@repo/ui`: React components shared by both apps, built from the design's components: `button`, `badge`, `item-card` (library card and its skeleton), `stat-row`, `skeleton`, `error-state`, `page-header`, `back-link`, `navbar`. Icons come from `lucide-react`; `back-link` uses `next/link`, so `next` is a peer dependency
+- `@repo/ui`: React components shared by both apps, built from the design's components: `button`, `badge`, `item-card` (library card and its skeleton), `stat-row`, `skeleton`, `error-state`, `page-header`, `back-link`, `navbar`, `pagination` (numbered page links driven by the `?page=` query param, with `parsePageParam` and `getPageHref` helpers). Icons come from `lucide-react`; `back-link` uses `next/link`, so `next` is a peer dependency
 - `@repo/tailwind-config`: Tailwind CSS v4 setup and the Dexlib design tokens (`src/theme.css`), mirrored from `pokemon-design.pen`. The palette is monochrome: status colors (`success`, `warning`, `danger`) are for messages only
 - `@repo/config`: shared runtime config, e.g. `POKEAPI_BASE_URL` from `@repo/config/api`
-- `@repo/query`: the shared TanStack Query `QueryProvider` (`@repo/query/provider`); pass `config` to override the default `QueryClient` options, or `client` to supply your own. `createQueryClient` (`@repo/query/client`) makes a client with the same defaults, for prefetching in Server Components. Start the prefetch without awaiting it and wrap the page in `CacheFirstHydrationBoundary` (`@repo/query/hydration-boundary`) plus a `<Suspense>` with the skeleton, not a `loading.tsx`: pages the browser already has data for then show at once
 - `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
 
 Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
@@ -29,15 +28,11 @@ apps/<app>/src/
 └── features/
     ├── list/                 # the list page
     │   ├── components/
-    │   ├── hooks/
-    │   │   └── queries/      # TanStack Query read hooks (useXxxQuery)
-    │   ├── api/              # fetchers and query keys
+    │   ├── api/              # cached fetchers ("use cache")
     │   ├── types/
     │   └── utils/
     └── add/                  # the add page
         ├── components/
-        ├── hooks/
-        │   └── mutations/    # TanStack Query write hooks (useXxxMutation)
         ├── api/
         ├── types/
         └── utils/
@@ -50,14 +45,14 @@ Rules:
 - `app/` imports from `features/`; a feature never imports from `app/`.
 - A feature doesn't reach into another feature's internals. If two pages need the same code (e.g. a shared type or query key), move it to `src/shared/` (app-wide) or to a `packages/*` workspace (cross-app, e.g. `@repo/ui`).
 - Import with the `@/*` alias, which maps to `src/*`: `import { TypeList } from "@/features/list/components/type-list"`.
-- Data fetching goes in `hooks/queries` / `hooks/mutations` backed by `api/`, never inline in components. Each app's root layout wraps the tree in `QueryProvider` from `@repo/query/provider`, and fetchers build URLs from `POKEAPI_BASE_URL` in `@repo/config/api`.
+- Data fetching goes in `api/`, never inline in components. Fetchers use `fetch` inside a `"use cache"` function with a `cacheLife` profile (Cache Components is on in `next.config.js`), and build URLs from `POKEAPI_BASE_URL` in `@repo/config/api`. Server Components call them directly. Paginated lists keep the current page in the `?page=` query param (page 1 is the bare path), so every page is its own server-rendered URL and cache entry.
 
 Current features:
 
 | App       | Feature | Route      | What it does                    |
 | --------- | ------- | ---------- | ------------------------------- |
-| `pokemon` | `list`  | `/`        | Pokémon library: prefetched on the server, "Load more" pagination, skeleton and error states |
-| `pokemon` | `detail` | `/pokemon/[name]` | One Pokémon: artwork, types, abilities, base stats; prefetched on the server, with skeleton, not-found and error states |
+| `pokemon` | `list`  | `/`        | Pokémon library: rendered on the server, numbered pagination via `?page=`, skeleton and error states |
+| `pokemon` | `detail` | `/pokemon/[name]` | One Pokémon: artwork, types, abilities, base stats; rendered on the server, with skeleton, not-found and error states |
 | `berries` | `list`  | `/berries` | Placeholder page                |
 
 ### Shared dependencies

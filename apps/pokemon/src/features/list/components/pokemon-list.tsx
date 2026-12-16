@@ -1,23 +1,20 @@
-"use client";
-
-import { Button } from "@repo/ui/button";
 import { PageHeader } from "@repo/ui/page-header";
+import { Pagination } from "@repo/ui/pagination";
 import { PokemonCard } from "@/features/list/components/pokemon-card";
 import { PokemonGrid } from "@/features/list/components/pokemon-grid";
-import { PokemonListGridSkeleton } from "@/features/list/components/pokemon-list-skeleton";
-import { usePokemonListQuery } from "@/features/list/hooks/queries/use-pokemon-list-query";
+import type { PokemonListPage } from "@/features/list/types/pokemon-list";
 import { formatCount } from "@/shared/utils/pokemon";
 
-export function PokemonList() {
-  const {
-    data,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isFetchNextPageError,
-  } = usePokemonListQuery();
+type PokemonListProps = {
+  list: PokemonListPage;
+  page: number;
+  pageSize: number;
+};
 
-  const { count, items } = data;
+export function PokemonList({ list, page, pageSize }: PokemonListProps) {
+  const { count, items, totalPages } = list;
+  const firstShown = (page - 1) * pageSize + 1;
+  const lastShown = firstShown + items.length - 1;
 
   return (
     <>
@@ -35,26 +32,13 @@ export function PokemonList() {
             <PokemonCard pokemon={pokemon} />
           </li>
         ))}
-        {isFetchingNextPage && <PokemonListGridSkeleton />}
       </PokemonGrid>
-      <footer className="flex flex-col items-center gap-3 pt-12 pb-18">
-        {isFetchNextPageError && (
-          <p role="alert" className="text-danger text-sm">
-            Couldn't load more Pokémon. Check your connection and try again.
-          </p>
-        )}
-        {hasNextPage && (
-          <Button onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
-            {isFetchingNextPage
-              ? "Loading…"
-              : isFetchNextPageError
-                ? "Try again"
-                : "Load more"}
-          </Button>
-        )}
-        <p className="text-text-tertiary text-xs">
-          Showing {formatCount(items.length)} of {formatCount(count)}
+      <footer className="flex flex-col items-center justify-between gap-3 pt-10 pb-18 sm:flex-row">
+        <p className="text-sm text-text-secondary">
+          Showing {formatCount(firstShown)}–{formatCount(lastShown)} of{" "}
+          {formatCount(count)}
         </p>
+        <Pagination page={page} totalPages={totalPages} pathname="/" />
       </footer>
     </>
   );

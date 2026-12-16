@@ -1,4 +1,5 @@
 import { POKEAPI_BASE_URL } from "@repo/config/api";
+import { cacheLife } from "next/cache";
 import type {
   AbilityResponse,
   PokemonDetail,
@@ -9,15 +10,9 @@ import {
   toPokemonDetail,
 } from "@/features/detail/utils/pokemon-detail";
 
-export const pokemonDetailKeys = {
-  all: ["pokemon", "detail"] as const,
-  byName: (name: string) => [...pokemonDetailKeys.all, name] as const,
-};
-
-async function fetchPokemon(name: string, signal?: AbortSignal) {
+async function fetchPokemon(name: string) {
   const response = await fetch(
     `${POKEAPI_BASE_URL}/pokemon/${encodeURIComponent(name)}/`,
-    { signal },
   );
   if (response.status === 404) {
     return null;
@@ -30,30 +25,44 @@ async function fetchPokemon(name: string, signal?: AbortSignal) {
   return (await response.json()) as PokemonResponse;
 }
 
+/** Throws instead of returning `null` on failure, so a failed request isn't cached. */
+async function fetchAbility(url: string) {
+  "use cache";
+  cacheLife("weeks");
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ability: ${response.status}`);
+  }
+  return (await response.json()) as AbilityResponse;
+}
+
 /** A missing description shouldn't fail the whole page, so errors become `null`. */
-async function fetchAbilityDescription(url: string, signal?: AbortSignal) {
+async function fetchAbilityDescription(url: string) {
   try {
-    const response = await fetch(url, { signal });
-    if (!response.ok) return null;
-    return getAbilityDescription((await response.json()) as AbilityResponse);
+    return getAbilityDescription(await fetchAbility(url));
   } catch {
     return null;
   }
 }
 
-/** Not found is `null`, not an error: errors streamed from the server reach the browser redacted. */
-export async function fetchPokemonDetail(
-  name: string,
-  signal?: AbortSignal,
-): Promise<PokemonDetail | null> {
-  const pokemon = await fetchPokemon(name, signal);
+async function fetchPokemonDetail(name: string): Promise<PokemonDetail | null> {
+  "use cache";
+  cacheLife("days");
+
+  const pokemon = await fetchPokemon(name);
   if (!pokemon) {
     return null;
   }
   const descriptions = await Promise.all(
     pokemon.abilities.map(({ ability }) =>
-      fetchAbilityDescription(ability.url, signal),
+      fetchAbilityDescription(ability.url),
     ),
   );
   return toPokemonDetail(pokemon, descriptions);
+}
+
+/** Not found is `null`, not an error, so the page can show the not-found state. */
+export function getPokemonDetail(name: string) {
+  return fetchPokemonDetail(name.toLowerCase());
 }
