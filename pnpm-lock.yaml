@@ -80,6 +80,9 @@ importers:
       '@repo/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@repo/form':
+        specifier: workspace:*
+        version: link:../../packages/form
       '@repo/hooks':
         specifier: workspace:*
         version: link:../../packages/hooks
@@ -89,6 +92,9 @@ importers:
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@tanstack/react-form-nextjs':
+        specifier: 'catalog:'
+        version: 1.33.6(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       lucide-react:
         specifier: 'catalog:'
         version: 1.90.0(@types/react@19.2.18)(react@19.2.8)
@@ -101,6 +107,9 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.2.8(react@19.2.8)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@biomejs/biome':
         specifier: 'catalog:'
