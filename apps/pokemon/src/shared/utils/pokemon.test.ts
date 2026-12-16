@@ -6,6 +6,7 @@ import {
   getPokemonArtworkUrl,
   getPokemonHref,
   getPokemonId,
+  toPokemonSlug,
 } from "@/shared/utils/pokemon";
 
 describe("getPokemonId", () => {
@@ -46,5 +47,17 @@ describe("URLs", () => {
 describe("formatCount", () => {
   it("groups thousands", () => {
     expect(formatCount(1302)).toBe("1,302");
+  });
+});
+
+describe("toPokemonSlug", () => {
+  it.each([
+    ["Pikachu", "pikachu"],
+    [" Mr. Mime ", "mr-mime"],
+    ["Farfetch'd", "farfetchd"],
+    ["Type: Null", "type-null"],
+    ["Flabébé", "flabebe"],
+  ])("slugs %j as %j", (name, expected) => {
+    expect(toPokemonSlug(name)).toBe(expected);
   });
 });

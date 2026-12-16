@@ -5,9 +5,6 @@ import type {
 } from "@/features/detail/types/pokemon-detail";
 import { formatDexNumber, formatPokemonName } from "@/shared/utils/pokemon";
 
-/** Highest base stat any Pokémon can have; a full bar means this value. */
-export const MAX_BASE_STAT = 255;
-
 const statLabels: Record<string, string> = {
   hp: "HP",
   attack: "Attack",

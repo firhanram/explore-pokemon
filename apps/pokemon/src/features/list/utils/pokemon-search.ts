@@ -1,3 +1,5 @@
+import { toPokemonSlug } from "@/shared/utils/pokemon";
+
 export const POKEMON_SEARCH_PARAM = "q";
 export const POKEMON_SEARCH_MAX_LENGTH = 40;
 
@@ -26,13 +28,7 @@ export function parsePokemonSearchParam(value: string | string[] | undefined) {
  * optionally with "#", matches the National Dex number instead.
  */
 export function createPokemonSearchMatcher(query: string) {
-  const normalized = query
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/['.:]/g, "")
-    .replace(/\s+/g, "-");
+  const normalized = toPokemonSlug(query);
 
   const dexNumber = normalized.replace(/^#/, "");
   if (/^\d+$/.test(dexNumber)) {

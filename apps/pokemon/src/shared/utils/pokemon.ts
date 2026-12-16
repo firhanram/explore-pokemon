@@ -1,3 +1,6 @@
+/** Highest base stat any Pokémon can have; a full bar means this value. */
+export const MAX_BASE_STAT = 255;
+
 const ARTWORK_BASE_URL =
   "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
 
@@ -27,3 +30,17 @@ export function getPokemonHref(name: string) {
 }
 
 export const formatCount = new Intl.NumberFormat("en-US").format;
+
+/**
+ * Turns a display name into a PokeAPI-style slug ("Mr. Mime" → "mr-mime"):
+ * accents and display punctuation are dropped and spaces become hyphens.
+ */
+export function toPokemonSlug(name: string) {
+  return name
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/['.:]/g, "")
+    .replace(/\s+/g, "-");
+}

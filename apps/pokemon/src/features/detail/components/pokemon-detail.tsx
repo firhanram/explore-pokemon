@@ -2,7 +2,7 @@ import { Badge } from "@repo/ui/badge";
 import { StatRow } from "@repo/ui/stat-row";
 import { PokemonArtwork } from "@/features/detail/components/pokemon-artwork";
 import type { PokemonDetail as PokemonDetailData } from "@/features/detail/types/pokemon-detail";
-import { MAX_BASE_STAT } from "@/features/detail/utils/pokemon-detail";
+import { MAX_BASE_STAT } from "@/shared/utils/pokemon";
 
 export function PokemonDetail({ pokemon }: { pokemon: PokemonDetailData }) {
   return (
