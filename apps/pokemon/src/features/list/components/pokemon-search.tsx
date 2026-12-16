@@ -18,9 +18,9 @@ const inputProps = {
   startIcon: <Search />,
 } as const;
 
-/** Rendered while the URL is not readable yet, so the field holds its place. */
+/** Holds the field's place, disabled, until the URL can be read. */
 export function PokemonSearchFallback() {
-  return <Input {...inputProps} readOnly />;
+  return <Input {...inputProps} disabled />;
 }
 
 export function PokemonSearch() {
