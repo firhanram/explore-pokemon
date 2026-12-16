@@ -9,6 +9,7 @@ import { Input } from "@repo/ui/input";
 import { StatInput } from "@repo/ui/stat-input";
 import { CircleAlert, Plus } from "lucide-react";
 import Link from "next/link";
+import { useLayoutEffect, useState } from "react";
 import {
   AbilityRow,
   HiddenCheckbox,
@@ -33,7 +34,19 @@ import { MAX_BASE_STAT } from "@/shared/utils/pokemon";
 
 const fieldId = (name: string) => `add-pokemon-${name}`;
 
+/**
+ * Next.js keeps a page you leave mounted but hidden, so its state would
+ * survive navigation. Hiding it remounts the form, so every visit starts empty.
+ */
 export function AddPokemonForm() {
+  const [draftKey, setDraftKey] = useState(0);
+
+  useLayoutEffect(() => () => setDraftKey((key) => key + 1), []);
+
+  return <AddPokemonFormFields key={draftKey} />;
+}
+
+function AddPokemonFormFields() {
   const { form, formAction, handleSubmit, isPending, saveAlert, addedPokemon } =
     useAddPokemonForm();
 
