@@ -1,7 +1,7 @@
+import { CustomNotice } from "@repo/ui/custom-notice";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getCustomPokemonDetail } from "@/features/detail/api/custom-pokemon-detail";
-import { CustomPokemonNotice } from "@/features/detail/components/custom-pokemon-notice";
 import { PokemonDetail } from "@/features/detail/components/pokemon-detail";
 import { PokemonDetailSkeleton } from "@/features/detail/components/pokemon-detail-skeleton";
 import { PokemonNotFound } from "@/features/detail/components/pokemon-not-found";
@@ -31,7 +31,7 @@ async function CustomPokemonDetailContent({ params }: Props) {
   if (!pokemon) {
     return <PokemonNotFound name={identifier} />;
   }
-  return <PokemonDetail pokemon={pokemon} eyebrow={<CustomPokemonNotice />} />;
+  return <PokemonDetail pokemon={pokemon} eyebrow={<CustomNotice />} />;
 }
 
 export default function CustomPokemonDetailPage({ params }: Props) {

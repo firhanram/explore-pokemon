@@ -1,3 +1,4 @@
+import type { CustomBerry } from "@/shared/types/custom-berry";
 import type { NamedApiResource } from "@/shared/types/pokeapi";
 import {
   formatBerryNumber,
@@ -6,13 +7,15 @@ import {
   getBerryId,
   getBerryItemName,
   getBerrySpriteUrl,
+  getCustomBerryHref,
 } from "@/shared/utils/berry";
 
 export type BerryListItem = {
-  id: number;
+  key: string;
   name: string;
-  number: string;
-  spriteUrl: string;
+  /** The berry number, or "Custom" for a berry the user added. */
+  label: string;
+  spriteUrl: string | null;
   href: string;
 };
 
@@ -22,10 +25,24 @@ export function toBerryListItem({
 }: NamedApiResource): BerryListItem {
   const id = getBerryId(url);
   return {
-    id,
+    key: `pokeapi-${id}`,
     name: formatName(name),
-    number: formatBerryNumber(id),
+    label: formatBerryNumber(id),
     spriteUrl: getBerrySpriteUrl(getBerryItemName(name)),
     href: getBerryHref(name),
+  };
+}
+
+/** Cards drop the trailing "Berry", as PokeAPI cards do ("Cheri", not "Cheri Berry"). */
+export function toCustomBerryListItem({
+  slug,
+  name,
+}: CustomBerry): BerryListItem {
+  return {
+    key: `custom-${slug}`,
+    name: name.replace(/\s+berry$/i, ""),
+    label: "Custom",
+    spriteUrl: null,
+    href: getCustomBerryHref(slug),
   };
 }

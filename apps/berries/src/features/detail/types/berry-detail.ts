@@ -24,10 +24,12 @@ export type BerryDetail = {
   id: number;
   name: string;
   number: string;
-  spriteUrl: string;
+  spriteUrl: string | null;
   dominantFlavors: string[];
   heldEffect: string | null;
   properties: { label: string; value: string }[];
   flavors: { label: string; potency: number }[];
   naturalGift: { type: string; power: number };
 };
+
+export type CustomBerryDetail = Omit<BerryDetail, "id" | "number">;

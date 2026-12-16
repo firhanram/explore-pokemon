@@ -35,6 +35,11 @@ export function getBerryHref(name: string) {
   return `/${name}`;
 }
 
+/** `slug` is the custom berry's slug, e.g. "dewdrop". Relative to the app's `/berries` base path. */
+export function getCustomBerryHref(slug: string) {
+  return `/custom/${encodeURIComponent(slug)}`;
+}
+
 export const formatCount = new Intl.NumberFormat("en-US").format;
 
 /**

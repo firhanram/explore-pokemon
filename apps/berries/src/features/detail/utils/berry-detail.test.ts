@@ -6,6 +6,7 @@ import type {
 import {
   getHeldEffect,
   toBerryDetail,
+  toCustomBerryDetail,
 } from "@/features/detail/utils/berry-detail";
 
 const en = { name: "en", url: "" };
@@ -102,5 +103,53 @@ describe("toBerryDetail", () => {
     expect(
       toBerryDetail({ ...berry, flavors: [] }, null).dominantFlavors,
     ).toEqual([]);
+  });
+});
+
+describe("toCustomBerryDetail", () => {
+  const berry = {
+    slug: "dewdrop",
+    name: "Dewdrop Berry",
+    firmness: "Soft",
+    size: 32,
+    growthTime: 4,
+    maxHarvest: 5,
+    effect: {
+      trigger: "When HP falls below 50%",
+      description: "Restores 20 HP and cures sleep.",
+    },
+    flavors: [
+      { label: "Spicy", potency: 0 },
+      { label: "Sweet", potency: 20 },
+    ],
+    naturalGift: { type: "Water", power: 70 },
+    createdAt: "2026-12-16T00:00:00.000Z",
+  };
+
+  it("has no sprite and adds the trigger to the held effect", () => {
+    expect(toCustomBerryDetail(berry)).toEqual({
+      name: "Dewdrop Berry",
+      spriteUrl: null,
+      dominantFlavors: ["Sweet"],
+      heldEffect:
+        "Restores 20 HP and cures sleep. Eaten when HP falls below 50%.",
+      properties: [
+        { label: "Firmness", value: "Soft" },
+        { label: "Size", value: "32 mm" },
+        { label: "Growth time", value: "4 h per stage" },
+        { label: "Max harvest", value: "5 per tree" },
+      ],
+      flavors: berry.flavors,
+      naturalGift: { type: "Water", power: 70 },
+    });
+  });
+
+  it("ends an effect without punctuation with a period", () => {
+    expect(
+      toCustomBerryDetail({
+        ...berry,
+        effect: { ...berry.effect, description: "Heals 10 HP" },
+      }).heldEffect,
+    ).toBe("Heals 10 HP. Eaten when HP falls below 50%.");
   });
 });

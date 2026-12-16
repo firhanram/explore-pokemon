@@ -11,10 +11,14 @@ export function BerryCard({ berry }: { berry: BerryListItem }) {
       className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-text-primary focus-visible:outline-offset-2"
     >
       <ItemCard
-        number={berry.number}
+        number={berry.label}
         name={berry.name}
         placeholderIcon={<Cherry aria-hidden />}
-        image={<BerrySprite src={berry.spriteUrl} size={60} />}
+        image={
+          berry.spriteUrl ? (
+            <BerrySprite src={berry.spriteUrl} size={60} />
+          ) : undefined
+        }
       />
     </Link>
   );

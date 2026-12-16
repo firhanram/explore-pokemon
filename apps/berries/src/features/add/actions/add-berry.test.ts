@@ -2,12 +2,24 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { addBerry } from "@/features/add/actions/add-berry";
 import { isBerryNameTaken } from "@/features/add/api/berry-name";
 import { initialAddBerryState } from "@/features/add/utils/add-berry-form";
+import { isCustomBerrySlugTaken } from "@/shared/api/custom-berry";
+import { saveCustomBerry } from "@/shared/api/custom-berry-file";
 
+vi.mock("next/cache", () => ({ updateTag: vi.fn() }));
 vi.mock("@/features/add/api/berry-name", () => ({
   isBerryNameTaken: vi.fn(),
 }));
+vi.mock("@/shared/api/custom-berry", () => ({
+  CUSTOM_BERRY_TAG: "custom-berries",
+  isCustomBerrySlugTaken: vi.fn(),
+}));
+vi.mock("@/shared/api/custom-berry-file", () => ({
+  saveCustomBerry: vi.fn(),
+}));
 
 const nameTaken = vi.mocked(isBerryNameTaken);
+const customSlugTaken = vi.mocked(isCustomBerrySlugTaken);
+const save = vi.mocked(saveCustomBerry);
 
 /** Built the way the browser posts the form: an unpicked radio group is left out. */
 function toFormData(entries: [string, string][]) {
@@ -48,6 +60,53 @@ const withEntries = (overrides: Record<string, string | null>) =>
 describe("addBerry", () => {
   beforeEach(() => {
     nameTaken.mockReset().mockResolvedValue(false);
+    customSlugTaken.mockReset().mockResolvedValue(false);
+    save.mockReset().mockResolvedValue(undefined);
+  });
+
+  it("saves the new berry to the library and expires the cached list", async () => {
+    const { updateTag } = await import("next/cache");
+
+    await addBerry(initialAddBerryState, toFormData(validEntries));
+
+    expect(save).toHaveBeenCalledWith({
+      slug: "dewdrop",
+      name: "Dewdrop Berry",
+      firmness: "Soft",
+      size: 32,
+      growthTime: 4,
+      maxHarvest: 5,
+      effect: {
+        trigger: "When HP falls below 50%",
+        description: "Restores 20 HP and cures sleep.",
+      },
+      flavors: expect.arrayContaining([{ label: "Sweet", potency: 20 }]),
+      naturalGift: { type: "Water", power: 70 },
+      createdAt: expect.any(String),
+    });
+    expect(updateTag).toHaveBeenCalledWith("custom-berries");
+  });
+
+  it("rejects a name already in the library without asking PokeAPI", async () => {
+    customSlugTaken.mockResolvedValue(true);
+
+    const state = await addBerry(
+      initialAddBerryState,
+      toFormData(validEntries),
+    );
+
+    expect(nameTaken).not.toHaveBeenCalled();
+    expect(save).not.toHaveBeenCalled();
+    expect(state).toMatchObject({
+      status: "invalid",
+      formState: {
+        errorMap: {
+          onServer: {
+            fields: { name: "Dewdrop Berry is already in your library." },
+          },
+        },
+      },
+    });
   });
 
   it("decodes the FormData and returns the new berry when every check passes", async () => {

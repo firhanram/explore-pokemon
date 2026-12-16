@@ -1,8 +1,10 @@
 import type {
   BerryDetail,
   BerryResponse,
+  CustomBerryDetail,
   ItemResponse,
 } from "@/features/detail/types/berry-detail";
+import type { CustomBerry } from "@/shared/types/custom-berry";
 import {
   formatBerryNumber,
   formatName,
@@ -55,5 +57,30 @@ export function toBerryDetail(
       type: formatName(berry.natural_gift_type.name),
       power: berry.natural_gift_power,
     },
+  };
+}
+
+/** "When HP falls below 50%" → "Eaten when HP falls below 50%." */
+export function describeTrigger(trigger: string) {
+  return `Eaten ${trigger.charAt(0).toLowerCase()}${trigger.slice(1)}.`;
+}
+
+export function toCustomBerryDetail(berry: CustomBerry): CustomBerryDetail {
+  const description = berry.effect.description.trim();
+  const sentence = /[.!?]$/.test(description) ? description : `${description}.`;
+
+  return {
+    name: berry.name,
+    spriteUrl: null,
+    dominantFlavors: getDominantFlavors(berry.flavors),
+    heldEffect: `${sentence} ${describeTrigger(berry.effect.trigger)}`,
+    properties: [
+      { label: "Firmness", value: berry.firmness },
+      { label: "Size", value: `${berry.size} mm` },
+      { label: "Growth time", value: `${berry.growthTime} h per stage` },
+      { label: "Max harvest", value: `${berry.maxHarvest} per tree` },
+    ],
+    flavors: berry.flavors,
+    naturalGift: berry.naturalGift,
   };
 }

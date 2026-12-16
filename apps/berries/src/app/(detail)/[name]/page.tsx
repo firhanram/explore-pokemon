@@ -22,7 +22,16 @@ async function BerryDetailContent({ params }: Props) {
   if (!berry) {
     return <BerryNotFound name={name} />;
   }
-  return <BerryDetail berry={berry} />;
+  return (
+    <BerryDetail
+      berry={berry}
+      eyebrow={
+        <span className="font-mono text-sm text-text-tertiary">
+          {berry.number}
+        </span>
+      }
+    />
+  );
 }
 
 export default function BerryDetailPage({ params }: Props) {

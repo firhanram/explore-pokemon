@@ -1,16 +1,27 @@
 import { Badge } from "@repo/ui/badge";
 import { StatRow } from "@repo/ui/stat-row";
-import { Sparkles } from "lucide-react";
-import type { BerryDetail as BerryDetailData } from "@/features/detail/types/berry-detail";
+import { Cherry, Sparkles } from "lucide-react";
+import type { ReactNode } from "react";
+import type { CustomBerryDetail } from "@/features/detail/types/berry-detail";
 import { BerrySprite } from "@/shared/components/berry-sprite";
 import { MAX_FLAVOR_POTENCY } from "@/shared/utils/berry";
 
-export function BerryDetail({ berry }: { berry: BerryDetailData }) {
+type BerryDetailProps = {
+  berry: CustomBerryDetail;
+  /** The line above the name: the berry number, or the custom notice. */
+  eyebrow: ReactNode;
+};
+
+export function BerryDetail({ berry, eyebrow }: BerryDetailProps) {
   return (
     <article className="flex flex-col gap-16 pt-8 pb-20 lg:flex-row">
       <div className="flex flex-col gap-10 lg:w-110 lg:shrink-0">
         <div className="flex h-90 items-center justify-center rounded-lg bg-surface text-text-tertiary [&>svg]:size-10">
-          <BerrySprite src={berry.spriteUrl} size={120} priority />
+          {berry.spriteUrl ? (
+            <BerrySprite src={berry.spriteUrl} size={120} priority />
+          ) : (
+            <Cherry aria-hidden />
+          )}
         </div>
         <section className="flex flex-col gap-1">
           <h2 className="font-semibold text-lg text-text-primary">
@@ -33,9 +44,7 @@ export function BerryDetail({ berry }: { berry: BerryDetailData }) {
       <div className="flex flex-1 flex-col gap-10 pt-2">
         <div className="flex flex-col gap-6">
           <header className="flex flex-col gap-3">
-            <span className="font-mono text-sm text-text-tertiary">
-              {berry.number}
-            </span>
+            {eyebrow}
             <h1 className="font-semibold text-[48px] text-text-primary leading-tight tracking-[-1.5px]">
               {berry.name}
             </h1>

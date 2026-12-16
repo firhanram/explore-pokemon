@@ -15,7 +15,8 @@ export default function AddBerryPage() {
           Add a berry
         </h1>
         <p className="text-base text-text-secondary">
-          Set its name, firmness, effect, flavors and Natural Gift.
+          Create your own berry. It's saved to your library and marked as
+          Custom.
         </p>
       </header>
       <AddBerryForm />
