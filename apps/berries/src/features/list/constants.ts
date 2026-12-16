@@ -1,0 +1,1 @@
+export const DEFAULT_BERRY_LIST_LIMIT = 15;
