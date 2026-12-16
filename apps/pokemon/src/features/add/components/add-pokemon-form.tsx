@@ -41,12 +41,14 @@ const fieldId = (name: string) => `add-pokemon-${name}`;
 export function AddPokemonForm() {
   const [draftKey, setDraftKey] = useState(0);
 
+  const resetDraft = () => setDraftKey((key) => key + 1);
+
   useLayoutEffect(() => () => setDraftKey((key) => key + 1), []);
 
-  return <AddPokemonFormFields key={draftKey} />;
+  return <AddPokemonFormFields key={draftKey} onCancel={resetDraft} />;
 }
 
-function AddPokemonFormFields() {
+function AddPokemonFormFields({ onCancel }: { onCancel: () => void }) {
   const { form, formAction, handleSubmit, isPending, saveAlert, addedPokemon } =
     useAddPokemonForm();
 
@@ -222,7 +224,11 @@ function AddPokemonFormFields() {
       </FormSection>
 
       <footer className="flex justify-end gap-3 border-border border-t pt-6">
-        <Link href="/" className={buttonClassName("secondary")}>
+        <Link
+          href="/"
+          onClick={onCancel}
+          className={buttonClassName("secondary")}
+        >
           Cancel
         </Link>
         <form.Subscribe selector={(state) => state.isSubmitting}>
