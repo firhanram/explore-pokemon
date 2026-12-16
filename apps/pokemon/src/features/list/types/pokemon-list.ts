@@ -8,11 +8,6 @@ export type PokemonListResponse = {
   results: NamedApiResource[];
 };
 
-export type PokemonListParams = {
-  limit: number;
-  offset: number;
-};
-
 export type PokemonListPage = {
   count: number;
   items: PokemonListItem[];
