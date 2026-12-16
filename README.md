@@ -8,8 +8,9 @@ A Turborepo + pnpm monorepo.
 
 - `pokemon`: a [Next.js](https://nextjs.org/) app (port 3000)
 - `berries`: a [Next.js](https://nextjs.org/) app (port 3001)
-- `@repo/ui`: React components shared by both apps, built from the design's components: `button`, `badge`, `item-card` (library card and its skeleton), `stat-row`, `skeleton`, `error-state`, `page-header`, `back-link`, `navbar`, `pagination` (numbered page links driven by the `?page=` query param, with `parsePageParam` and `getPageHref` helpers). Icons come from `lucide-react`; `back-link` uses `next/link`, so `next` is a peer dependency
+- `@repo/ui`: React components shared by both apps, built from the design's components: `button`, `badge`, `item-card` (library card and its skeleton), `stat-row`, `skeleton`, `error-state`, `page-header`, `back-link`, `navbar`, `pagination` (numbered page links driven by the `?page=` query param, with `parsePageParam` and `getPageHref` helpers), and the form pieces both add pages use: `form-section`, `form-field`, `input`, `select`, `textarea`, `stat-input`, `alert`. Icons come from `lucide-react`; `back-link` uses `next/link`, so `next` is a peer dependency
 - `@repo/tailwind-config`: Tailwind CSS v4 setup and the Dexlib design tokens (`src/theme.css`), mirrored from `pokemon-design.pen`. The palette is monochrome: status colors (`success`, `warning`, `danger`) are for messages only
+- `@repo/form`: framework-free form helpers shared by both add pages: turning schema issues into TanStack field errors, deciding which errors to show, and the save banner text
 - `@repo/config`: shared runtime config, e.g. `POKEAPI_BASE_URL` from `@repo/config/api`
 - `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
 
@@ -56,7 +57,9 @@ Current features:
 | `pokemon` | `list`  | `/`        | Pokémon library: rendered on the server, numbered pagination via `?page=`, skeleton and error states |
 | `pokemon` | `detail` | `/pokemon/[name]` | One Pokémon: artwork, types, abilities, base stats; rendered on the server, with skeleton, not-found and error states |
 | `pokemon` | `add`   | `/add`     | Add a Pokémon (name, one or two types, up to three abilities, base stats): TanStack Form validated in the browser and again in a server action (zod schema plus a PokeAPI name check); works without JavaScript; nothing is persisted yet |
-| `berries` | `list`  | `/berries` | Placeholder page                |
+| `berries` | `list`  | `/berries` | Berry library: rendered on the server, search via `?q=`, numbered pagination, skeleton and error states |
+| `berries` | `detail` | `/berries/[name]` | One berry: sprite, properties, held effect, flavor profile, Natural Gift; with skeleton, not-found and error states |
+| `berries` | `add`   | `/berries/add` | Add a berry (name, firmness, size and growth, effect trigger and text, five flavor potencies, Natural Gift type and power): validated the same way as the Pokémon add page, with a PokeAPI name check; works without JavaScript; nothing is persisted yet |
 
 ### Shared dependencies
 
