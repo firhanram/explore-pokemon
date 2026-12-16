@@ -8,14 +8,21 @@
   "scripts": {
     "check-types": "tsc --noEmit",
     "lint": "biome check .",
-    "format": "biome check . --write"
+    "format": "biome check . --write",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@repo/typescript-config": "workspace:*",
+    "@testing-library/react": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
-    "typescript": "catalog:"
+    "@types/react-dom": "catalog:",
+    "jsdom": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "dependencies": {
     "@repo/ui": "workspace:*",

@@ -66,6 +66,7 @@ Versions of shared dependencies (React, Next.js, TypeScript, `@types/*`, Biome, 
 - [TypeScript](https://www.typescriptlang.org/) for static type checking
 - [Tailwind CSS](https://tailwindcss.com/) v4 for styling; tokens such as `bg-surface`, `text-text-secondary`, `rounded-md` and `font-mono` come from `@repo/tailwind-config`
 - [Biome](https://biomejs.dev/) for linting and formatting (`pnpm lint`, `pnpm format`), configured in [`biome.json`](./biome.json)
+- [Vitest](https://vitest.dev/) for unit tests (`pnpm test`); each package runs its own `*.test.ts` files so Turborepo can cache them, and `pnpm --filter <package> test:watch` reruns one package's tests on change
 
 ### Build
 

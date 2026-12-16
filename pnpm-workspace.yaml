@@ -23,6 +23,11 @@ catalog:
   "@types/react": 19.2.18
   "@types/react-dom": 19.2.5
 
+  # Testing
+  vitest: 5.1.2
+  jsdom: 31.3.0
+  "@testing-library/react": 16.3.3
+
   # Tooling
   "@biomejs/biome": 2.6.11
   turbo: ^2.11.14
