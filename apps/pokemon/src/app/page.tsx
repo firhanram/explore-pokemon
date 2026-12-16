@@ -1,5 +1,8 @@
+import { buttonClassName } from "@repo/ui/button";
 import { PageHeader } from "@repo/ui/page-header";
 import { getPageHref, parsePageParam } from "@repo/ui/pagination";
+import { Plus } from "lucide-react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getPokemonList } from "@/features/list/api/pokemon-list";
@@ -65,9 +68,15 @@ export default function Home(props: PageProps<"/">) {
           </Suspense>
         }
         actions={
-          <Suspense fallback={<PokemonSearchFallback />}>
-            <PokemonSearch />
-          </Suspense>
+          <>
+            <Suspense fallback={<PokemonSearchFallback />}>
+              <PokemonSearch />
+            </Suspense>
+            <Link href="/add" className={`${buttonClassName()} shrink-0`}>
+              <Plus aria-hidden />
+              Add Pokémon
+            </Link>
+          </>
         }
       />
       <Suspense fallback={<PokemonListSkeleton />}>

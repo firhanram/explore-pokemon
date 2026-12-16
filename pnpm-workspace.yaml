@@ -15,6 +15,10 @@ catalog:
   "@tailwindcss/postcss": 4.3.5
   postcss: 8.5.35
 
+  # Forms
+  "@tanstack/react-form-nextjs": 1.33.6
+  zod: 4.6.7
+
   # Icons
   lucide-react: 1.90.0
 
