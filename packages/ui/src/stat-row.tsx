@@ -12,7 +12,9 @@ export function StatRow({ label, value, max }: StatRowProps) {
   return (
     <div className="flex items-center gap-4 text-sm">
       <dt className="w-18 shrink-0 text-text-secondary">{label}</dt>
-      <dd className="w-8 shrink-0 text-right font-medium font-mono text-text-primary">
+      <dd
+        className={`w-8 shrink-0 text-right font-medium font-mono ${value === 0 ? "text-text-tertiary" : "text-text-primary"}`}
+      >
         {value}
       </dd>
       <dd
