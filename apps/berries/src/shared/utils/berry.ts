@@ -1,3 +1,6 @@
+/** Highest flavor potency any berry has; a full bar means this value. */
+export const MAX_FLAVOR_POTENCY = 40;
+
 const ITEM_SPRITE_BASE_URL =
   "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items";
 
@@ -33,3 +36,32 @@ export function getBerryHref(name: string) {
 }
 
 export const formatCount = new Intl.NumberFormat("en-US").format;
+
+/**
+ * Turns a display name into a PokeAPI berry name ("Dewdrop Berry" → "dewdrop"):
+ * accents and apostrophes are dropped, spaces become hyphens, and a trailing
+ * "berry" word is dropped, since PokeAPI names berries without it.
+ */
+export function toBerrySlug(name: string) {
+  return name
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/'/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/(?:^|-)berry$/, "");
+}
+
+/** The flavors tied for the highest potency; none when every potency is 0. */
+export function getDominantFlavors(
+  flavors: { label: string; potency: number }[],
+) {
+  const maxPotency = Math.max(0, ...flavors.map(({ potency }) => potency));
+  if (maxPotency === 0) {
+    return [];
+  }
+  return flavors
+    .filter(({ potency }) => potency === maxPotency)
+    .map(({ label }) => label);
+}

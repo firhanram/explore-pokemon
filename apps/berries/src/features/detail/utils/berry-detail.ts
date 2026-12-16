@@ -7,10 +7,8 @@ import {
   formatBerryNumber,
   formatName,
   getBerrySpriteUrl,
+  getDominantFlavors,
 } from "@/shared/utils/berry";
-
-/** Highest flavor potency any berry has; a full bar means this value. */
-export const MAX_FLAVOR_POTENCY = 40;
 
 /**
  * Prefers the newest English in-game text, which reads as a full sentence;
@@ -36,19 +34,13 @@ export function toBerryDetail(
     label: formatName(flavor.name),
     potency,
   }));
-  const maxPotency = Math.max(0, ...flavors.map(({ potency }) => potency));
 
   return {
     id: berry.id,
     name: `${formatName(berry.name)} Berry`,
     number: formatBerryNumber(berry.id),
     spriteUrl: getBerrySpriteUrl(berry.item.name),
-    dominantFlavors:
-      maxPotency > 0
-        ? flavors
-            .filter(({ potency }) => potency === maxPotency)
-            .map(({ label }) => label)
-        : [],
+    dominantFlavors: getDominantFlavors(flavors),
     heldEffect,
     properties: [
       { label: "Firmness", value: formatName(berry.firmness.name) },

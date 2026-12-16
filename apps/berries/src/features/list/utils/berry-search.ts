@@ -1,3 +1,5 @@
+import { toBerrySlug } from "@/shared/utils/berry";
+
 export const BERRY_SEARCH_PARAM = "q";
 export const BERRY_SEARCH_MAX_LENGTH = 40;
 
@@ -20,20 +22,8 @@ export function parseBerrySearchParam(value: string | string[] | undefined) {
   return validateBerrySearch(query) === null ? query : "";
 }
 
-/**
- * PokeAPI berry names are bare slugs ("cheri", "pomeg"), so accents and
- * apostrophes are dropped, spaces become hyphens, and a trailing "berry" is
- * ignored so "Cheri Berry" still matches.
- */
+/** Matches on the berry's PokeAPI name, so "Cheri Berry" still finds "cheri". */
 export function createBerrySearchMatcher(query: string) {
-  const normalized = query
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/'/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-?berry$/, "");
-
-  return ({ name }: { name: string }) => name.includes(normalized);
+  const slug = toBerrySlug(query);
+  return ({ name }: { name: string }) => name.includes(slug);
 }

@@ -7,6 +7,8 @@ import {
   getBerryId,
   getBerryItemName,
   getBerrySpriteUrl,
+  getDominantFlavors,
+  toBerrySlug,
 } from "@/shared/utils/berry";
 
 describe("getBerryId", () => {
@@ -52,5 +54,34 @@ describe("names and URLs", () => {
 describe("formatCount", () => {
   it("groups thousands", () => {
     expect(formatCount(1234)).toBe("1,234");
+  });
+});
+
+describe("toBerrySlug", () => {
+  it.each([
+    ["Dewdrop Berry", "dewdrop"],
+    [" Fée  berry ", "fee"],
+    ["O'Leary", "oleary"],
+    ["Sun-kissed", "sun-kissed"],
+    ["Strawberry", "strawberry"],
+    ["Berry", ""],
+  ])("turns %j into %j", (name, expected) => {
+    expect(toBerrySlug(name)).toBe(expected);
+  });
+});
+
+describe("getDominantFlavors", () => {
+  it("returns every flavor tied for the highest potency", () => {
+    expect(
+      getDominantFlavors([
+        { label: "Spicy", potency: 10 },
+        { label: "Dry", potency: 10 },
+        { label: "Sweet", potency: 5 },
+      ]),
+    ).toEqual(["Spicy", "Dry"]);
+  });
+
+  it("returns none when every potency is 0", () => {
+    expect(getDominantFlavors([{ label: "Spicy", potency: 0 }])).toEqual([]);
   });
 });

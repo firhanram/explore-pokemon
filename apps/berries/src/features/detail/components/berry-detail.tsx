@@ -2,8 +2,8 @@ import { Badge } from "@repo/ui/badge";
 import { StatRow } from "@repo/ui/stat-row";
 import { Sparkles } from "lucide-react";
 import type { BerryDetail as BerryDetailData } from "@/features/detail/types/berry-detail";
-import { MAX_FLAVOR_POTENCY } from "@/features/detail/utils/berry-detail";
 import { BerrySprite } from "@/shared/components/berry-sprite";
+import { MAX_FLAVOR_POTENCY } from "@/shared/utils/berry";
 
 export function BerryDetail({ berry }: { berry: BerryDetailData }) {
   return (
