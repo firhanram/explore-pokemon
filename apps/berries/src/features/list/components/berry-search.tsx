@@ -1,9 +1,13 @@
 "use client";
 
+import { useSearch } from "@repo/hooks/use-search";
 import { Input } from "@repo/ui/input";
 import { Search, X } from "lucide-react";
 import { useRef } from "react";
-import { useBerrySearch } from "@/features/list/hooks/use-berry-search";
+import {
+  BERRY_SEARCH_PARAM,
+  validateBerrySearch,
+} from "@/features/list/utils/berry-search";
 
 const inputProps = {
   type: "text",
@@ -24,7 +28,10 @@ export function BerrySearchFallback() {
 }
 
 export function BerrySearch() {
-  const { value, error, change, submit, clear } = useBerrySearch();
+  const { value, error, change, submit, clear } = useSearch({
+    param: BERRY_SEARCH_PARAM,
+    validate: validateBerrySearch,
+  });
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
