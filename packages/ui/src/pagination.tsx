@@ -38,15 +38,33 @@ export function parsePageParam(value: string | string[] | undefined) {
   return Number.isSafeInteger(page) && page >= 1 ? page : 1;
 }
 
-/** Page 1 has no query param, so it shares a URL, and a cache entry, with the bare path. */
-export function getPageHref(pathname: string, page: number) {
-  return page <= 1 ? pathname : `${pathname}?page=${page}`;
+export type PageHrefParams = Record<string, string | undefined>;
+
+/** Page 1 has no `page` param, so it shares a URL, and a cache entry, with the bare path. */
+export function getPageHref(
+  pathname: string,
+  page: number,
+  params: PageHrefParams = {},
+) {
+  const searchParams = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value) {
+      searchParams.set(key, value);
+    }
+  }
+  if (page > 1) {
+    searchParams.set("page", String(page));
+  }
+  const query = searchParams.toString();
+  return query ? `${pathname}?${query}` : pathname;
 }
 
 interface PaginationProps {
   page: number;
   totalPages: number;
   pathname: string;
+  /** Kept on every page link, e.g. an active search. */
+  params?: PageHrefParams;
   className?: string;
 }
 
@@ -84,6 +102,7 @@ export function Pagination({
   page,
   totalPages,
   pathname,
+  params,
   className = "",
 }: PaginationProps) {
   if (totalPages <= 1) {
@@ -94,7 +113,9 @@ export function Pagination({
     <nav aria-label="Pagination" className={className}>
       <ul className="flex items-center gap-1">
         <li>
-          <StepLink href={page > 1 ? getPageHref(pathname, page - 1) : null}>
+          <StepLink
+            href={page > 1 ? getPageHref(pathname, page - 1, params) : null}
+          >
             <ChevronLeft aria-hidden />
             <span className="max-sm:sr-only">Previous</span>
           </StepLink>
@@ -103,7 +124,7 @@ export function Pagination({
           <li key={item}>
             {typeof item === "number" ? (
               <Link
-                href={getPageHref(pathname, item)}
+                href={getPageHref(pathname, item, params)}
                 aria-current={item === page ? "page" : undefined}
                 aria-label={`Page ${item}`}
                 className={`${pageClassName} ${
@@ -126,7 +147,9 @@ export function Pagination({
         ))}
         <li>
           <StepLink
-            href={page < totalPages ? getPageHref(pathname, page + 1) : null}
+            href={
+              page < totalPages ? getPageHref(pathname, page + 1, params) : null
+            }
           >
             <span className="max-sm:sr-only">Next</span>
             <ChevronRight aria-hidden />
