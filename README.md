@@ -32,7 +32,9 @@ apps/<app>/src/
     │   ├── types/
     │   └── utils/
     └── add/                  # the add page
-        ├── components/
+        ├── components/       # presentational only
+        ├── hooks/            # client form logic
+        ├── actions/          # server actions ("use server")
         ├── api/
         ├── types/
         └── utils/
@@ -53,6 +55,7 @@ Current features:
 | --------- | ------- | ---------- | ------------------------------- |
 | `pokemon` | `list`  | `/`        | Pokémon library: rendered on the server, numbered pagination via `?page=`, skeleton and error states |
 | `pokemon` | `detail` | `/pokemon/[name]` | One Pokémon: artwork, types, abilities, base stats; rendered on the server, with skeleton, not-found and error states |
+| `pokemon` | `add`   | `/add`     | Add a Pokémon (name, one or two types, up to three abilities, base stats): TanStack Form validated in the browser and again in a server action (zod schema plus a PokeAPI name check); works without JavaScript; nothing is persisted yet |
 | `berries` | `list`  | `/berries` | Placeholder page                |
 
 ### Shared dependencies
