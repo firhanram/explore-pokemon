@@ -4,11 +4,11 @@ import { countFieldErrors, getSaveAlert } from "@repo/form/form-errors";
 import {
   mergeForm,
   useForm,
-  useStore,
+  useSelector,
   useTransform,
 } from "@tanstack/react-form-nextjs";
 import {
-  type FormEvent,
+  type SyntheticEvent,
   startTransition,
   useActionState,
   useEffect,
@@ -69,7 +69,7 @@ export function useAddBerryForm() {
     }
   }, [state, form]);
 
-  const saveAlert = useStore(form.store, (formState) => {
+  const saveAlert = useSelector(form.store, (formState) => {
     const formError = formState.errorMap.onServer;
     const wasSubmitted =
       formState.submissionAttempts > 0 || state.status === "invalid";
@@ -83,7 +83,7 @@ export function useAddBerryForm() {
     });
   });
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     event.stopPropagation();
     form.handleSubmit({ formData: new FormData(event.currentTarget) });
