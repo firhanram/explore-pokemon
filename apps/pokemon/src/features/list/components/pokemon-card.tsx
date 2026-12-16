@@ -17,11 +17,11 @@ export function PokemonCard({ pokemon }: { pokemon: PokemonListItem }) {
       className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-text-primary focus-visible:outline-offset-2"
     >
       <ItemCard
-        number={pokemon.dexNumber}
+        number={pokemon.label}
         name={pokemon.name}
         placeholderIcon={<ImageIcon aria-hidden />}
         image={
-          hasArtwork ? (
+          pokemon.artworkUrl && hasArtwork ? (
             <Image
               src={pokemon.artworkUrl}
               alt=""

@@ -25,7 +25,8 @@ export function parsePokemonSearchParam(value: string | string[] | undefined) {
 /**
  * PokeAPI names are slugs ("mr-mime", "farfetchd", "type-null"), so display
  * punctuation is dropped and spaces become hyphens. A query of only digits,
- * optionally with "#", matches the National Dex number instead.
+ * optionally with "#", matches the National Dex number instead, which
+ * custom Pokémon don't have.
  */
 export function createPokemonSearchMatcher(query: string) {
   const normalized = toPokemonSlug(query);
@@ -33,7 +34,8 @@ export function createPokemonSearchMatcher(query: string) {
   const dexNumber = normalized.replace(/^#/, "");
   if (/^\d+$/.test(dexNumber)) {
     const target = String(Number(dexNumber));
-    return ({ id }: { id: number }) => String(id).includes(target);
+    return ({ id }: { id?: number }) =>
+      id !== undefined && String(id).includes(target);
   }
   return ({ name }: { name: string }) => name.includes(normalized);
 }

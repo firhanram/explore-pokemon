@@ -5,8 +5,14 @@ import type {
   PokemonListPage,
   PokemonListResponse,
 } from "@/features/list/types/pokemon-list";
-import { toPokemonListItem } from "@/features/list/utils/pokemon-list-item";
+import {
+  type PokemonListItem,
+  toCustomPokemonListItem,
+  toPokemonListItem,
+} from "@/features/list/utils/pokemon-list-item";
 import { createPokemonSearchMatcher } from "@/features/list/utils/pokemon-search";
+import type { PokemonSource } from "@/features/list/utils/pokemon-source";
+import { getCustomPokemonList } from "@/shared/api/custom-pokemon";
 import { getPokemonId } from "@/shared/utils/pokemon";
 
 /** Larger than the whole Pokédex, so one request returns every entry. */
@@ -33,25 +39,50 @@ async function getAllPokemon() {
   }));
 }
 
+type ListEntry = {
+  /** The slug, which search matches against. */
+  name: string;
+  id?: number;
+  toItem: () => PokemonListItem;
+};
+
+/** Custom Pokémon come first, so a new entry is on page 1 of "All" too. */
+async function getListEntries(source: PokemonSource): Promise<ListEntry[]> {
+  const [custom, pokeapi] = await Promise.all([
+    getCustomPokemonList(),
+    source === "custom" ? [] : getAllPokemon(),
+  ]);
+  return [
+    ...custom.map((pokemon) => ({
+      name: pokemon.slug,
+      toItem: () => toCustomPokemonListItem(pokemon),
+    })),
+    ...pokeapi.map((resource) => ({
+      name: resource.name,
+      id: resource.id,
+      toItem: () => toPokemonListItem(resource),
+    })),
+  ];
+}
+
 export async function getPokemonList({
   page,
   query = "",
+  source = "all",
   limit = DEFAULT_POKEMON_LIST_LIMIT,
 }: {
   page: number;
   query?: string;
+  source?: PokemonSource;
   limit?: number;
 }): Promise<PokemonListPage> {
-  "use cache";
-  cacheLife("days");
-
-  const all = await getAllPokemon();
+  const all = await getListEntries(source);
   const matches = query ? all.filter(createPokemonSearchMatcher(query)) : all;
   const offset = (page - 1) * limit;
 
   return {
     count: matches.length,
-    items: matches.slice(offset, offset + limit).map(toPokemonListItem),
+    items: matches.slice(offset, offset + limit).map((entry) => entry.toItem()),
     totalPages: Math.ceil(matches.length / limit),
   };
 }

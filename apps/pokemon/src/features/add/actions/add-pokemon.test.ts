@@ -2,12 +2,24 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { addPokemon } from "@/features/add/actions/add-pokemon";
 import { isPokemonNameTaken } from "@/features/add/api/pokemon-name";
 import { initialAddPokemonState } from "@/features/add/utils/add-pokemon-form";
+import { isCustomPokemonSlugTaken } from "@/shared/api/custom-pokemon";
+import { saveCustomPokemon } from "@/shared/api/custom-pokemon-file";
 
+vi.mock("next/cache", () => ({ updateTag: vi.fn() }));
 vi.mock("@/features/add/api/pokemon-name", () => ({
   isPokemonNameTaken: vi.fn(),
 }));
+vi.mock("@/shared/api/custom-pokemon", () => ({
+  CUSTOM_POKEMON_TAG: "custom-pokemon",
+  isCustomPokemonSlugTaken: vi.fn(),
+}));
+vi.mock("@/shared/api/custom-pokemon-file", () => ({
+  saveCustomPokemon: vi.fn(),
+}));
 
 const nameTaken = vi.mocked(isPokemonNameTaken);
+const customSlugTaken = vi.mocked(isCustomPokemonSlugTaken);
+const save = vi.mocked(saveCustomPokemon);
 
 const stats = {
   "stats.hp": "55",
@@ -40,6 +52,49 @@ const validEntries: [string, string][] = [
 describe("addPokemon", () => {
   beforeEach(() => {
     nameTaken.mockReset().mockResolvedValue(false);
+    customSlugTaken.mockReset().mockResolvedValue(false);
+    save.mockReset().mockResolvedValue(undefined);
+  });
+
+  it("saves the new Pokémon to the library and expires the cached list", async () => {
+    const { updateTag } = await import("next/cache");
+
+    await addPokemon(initialAddPokemonState, toFormData(validEntries));
+
+    expect(save).toHaveBeenCalledWith({
+      slug: "mossling",
+      name: "Mossling",
+      types: ["Grass", "Fairy"],
+      abilities: [
+        { name: "Moss Coat", isHidden: false },
+        { name: "Rain Dish", isHidden: true },
+      ],
+      stats: expect.arrayContaining([{ label: "HP", value: 55 }]),
+      createdAt: expect.any(String),
+    });
+    expect(updateTag).toHaveBeenCalledWith("custom-pokemon");
+  });
+
+  it("rejects a name already in the library without asking the Pokédex", async () => {
+    customSlugTaken.mockResolvedValue(true);
+
+    const state = await addPokemon(
+      initialAddPokemonState,
+      toFormData(validEntries),
+    );
+
+    expect(nameTaken).not.toHaveBeenCalled();
+    expect(save).not.toHaveBeenCalled();
+    expect(state).toMatchObject({
+      status: "invalid",
+      formState: {
+        errorMap: {
+          onServer: {
+            fields: { name: "Mossling is already in your library." },
+          },
+        },
+      },
+    });
   });
 
   it("decodes the FormData and returns the new Pokémon when every check passes", async () => {

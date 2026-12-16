@@ -29,6 +29,10 @@ export function getPokemonHref(name: string) {
   return `/pokemon/${name}`;
 }
 
+export function getCustomPokemonHref(slug: string) {
+  return `/pokemon/custom/${encodeURIComponent(slug)}`;
+}
+
 export const formatCount = new Intl.NumberFormat("en-US").format;
 
 /**

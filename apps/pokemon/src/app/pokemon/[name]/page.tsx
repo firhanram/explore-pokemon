@@ -22,7 +22,16 @@ async function PokemonDetailContent({ params }: Props) {
   if (!pokemon) {
     return <PokemonNotFound name={name} />;
   }
-  return <PokemonDetail pokemon={pokemon} />;
+  return (
+    <PokemonDetail
+      pokemon={pokemon}
+      eyebrow={
+        <span className="font-mono text-sm text-text-tertiary">
+          {pokemon.dexNumber}
+        </span>
+      }
+    />
+  );
 }
 
 export default function PokemonDetailPage({ params }: Props) {

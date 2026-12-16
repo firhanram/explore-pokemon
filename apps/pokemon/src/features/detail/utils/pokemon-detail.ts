@@ -1,8 +1,10 @@
 import type {
   AbilityResponse,
+  CustomPokemonDetail,
   PokemonDetail,
   PokemonResponse,
 } from "@/features/detail/types/pokemon-detail";
+import type { CustomPokemon } from "@/shared/types/custom-pokemon";
 import { formatDexNumber, formatPokemonName } from "@/shared/utils/pokemon";
 
 const statLabels: Record<string, string> = {
@@ -54,5 +56,21 @@ export function toPokemonDetail(
     })),
     stats,
     totalStats: stats.reduce((total, { value }) => total + value, 0),
+  };
+}
+
+export function toCustomPokemonDetail(
+  pokemon: CustomPokemon,
+): CustomPokemonDetail {
+  return {
+    name: pokemon.name,
+    artworkUrl: null,
+    types: pokemon.types,
+    abilities: pokemon.abilities.map((ability) => ({
+      ...ability,
+      description: null,
+    })),
+    stats: pokemon.stats,
+    totalStats: pokemon.stats.reduce((total, { value }) => total + value, 0),
   };
 }

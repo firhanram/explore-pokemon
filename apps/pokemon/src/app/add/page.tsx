@@ -15,7 +15,8 @@ export default function AddPokemonPage() {
           Add a Pokémon
         </h1>
         <p className="text-base text-text-secondary">
-          Set a name, types, abilities and base stats.
+          Set a name, types, abilities and base stats. It's saved to your
+          library and marked as Custom.
         </p>
       </header>
       <AddPokemonForm />

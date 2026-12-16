@@ -34,3 +34,5 @@ export type PokemonDetail = {
   stats: { label: string; value: number }[];
   totalStats: number;
 };
+
+export type CustomPokemonDetail = Omit<PokemonDetail, "id" | "dexNumber">;

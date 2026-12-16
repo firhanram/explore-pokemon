@@ -1,18 +1,23 @@
 import { Badge } from "@repo/ui/badge";
 import { StatRow } from "@repo/ui/stat-row";
+import type { ReactNode } from "react";
 import { PokemonArtwork } from "@/features/detail/components/pokemon-artwork";
-import type { PokemonDetail as PokemonDetailData } from "@/features/detail/types/pokemon-detail";
+import type { CustomPokemonDetail } from "@/features/detail/types/pokemon-detail";
 import { MAX_BASE_STAT } from "@/shared/utils/pokemon";
 
-export function PokemonDetail({ pokemon }: { pokemon: PokemonDetailData }) {
+type PokemonDetailProps = {
+  pokemon: CustomPokemonDetail;
+  /** The line above the name: the dex number, or the custom notice. */
+  eyebrow: ReactNode;
+};
+
+export function PokemonDetail({ pokemon, eyebrow }: PokemonDetailProps) {
   return (
     <article className="flex flex-col gap-16 pt-8 pb-20 lg:flex-row">
       <PokemonArtwork src={pokemon.artworkUrl} />
       <div className="flex flex-1 flex-col gap-10 pt-2">
         <header className="flex flex-col gap-3">
-          <span className="font-mono text-sm text-text-tertiary">
-            {pokemon.dexNumber}
-          </span>
+          {eyebrow}
           <h1 className="font-semibold text-[48px] text-text-primary leading-tight tracking-[-1.5px]">
             {pokemon.name}
           </h1>

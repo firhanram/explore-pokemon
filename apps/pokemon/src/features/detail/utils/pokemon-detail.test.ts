@@ -5,6 +5,7 @@ import type {
 } from "@/features/detail/types/pokemon-detail";
 import {
   getAbilityDescription,
+  toCustomPokemonDetail,
   toPokemonDetail,
 } from "@/features/detail/utils/pokemon-detail";
 
@@ -107,5 +108,33 @@ describe("toPokemonDetail", () => {
     expect(detail.abilities).toEqual([
       { name: "Blaze", isHidden: false, description: null },
     ]);
+  });
+});
+
+describe("toCustomPokemonDetail", () => {
+  it("has no artwork or ability descriptions and sums the stats", () => {
+    expect(
+      toCustomPokemonDetail({
+        slug: "mossling",
+        name: "Mossling",
+        types: ["Grass", "Fairy"],
+        abilities: [{ name: "Rain Dish", isHidden: true }],
+        stats: [
+          { label: "HP", value: 55 },
+          { label: "Attack", value: 40 },
+        ],
+        createdAt: "2026-12-16T00:00:00.000Z",
+      }),
+    ).toEqual({
+      name: "Mossling",
+      artworkUrl: null,
+      types: ["Grass", "Fairy"],
+      abilities: [{ name: "Rain Dish", isHidden: true, description: null }],
+      stats: [
+        { label: "HP", value: 55 },
+        { label: "Attack", value: 40 },
+      ],
+      totalStats: 95,
+    });
   });
 });
