@@ -3,7 +3,7 @@ import { toPokemonSlug } from "@/shared/utils/pokemon";
 export const POKEMON_SEARCH_PARAM = "q";
 export const POKEMON_SEARCH_MAX_LENGTH = 40;
 
-const ALLOWED_CHARACTERS = /^[\p{L}\d\s'.:#-]*$/u;
+const ALLOWED_CHARACTERS = /^[\p{L}\d\s'.:-]*$/u;
 
 /** Returns an error message, or null when the query can be searched. */
 export function validatePokemonSearch(query: string) {
@@ -22,20 +22,8 @@ export function parsePokemonSearchParam(value: string | string[] | undefined) {
   return validatePokemonSearch(query) === null ? query : "";
 }
 
-/**
- * PokeAPI names are slugs ("mr-mime", "farfetchd", "type-null"), so display
- * punctuation is dropped and spaces become hyphens. A query of only digits,
- * optionally with "#", matches the National Dex number instead, which
- * custom Pokémon don't have.
- */
+/** Matches on the slug, so case, accents and display punctuation don't matter. */
 export function createPokemonSearchMatcher(query: string) {
-  const normalized = toPokemonSlug(query);
-
-  const dexNumber = normalized.replace(/^#/, "");
-  if (/^\d+$/.test(dexNumber)) {
-    const target = String(Number(dexNumber));
-    return ({ id }: { id?: number }) =>
-      id !== undefined && String(id).includes(target);
-  }
-  return ({ name }: { name: string }) => name.includes(normalized);
+  const searched = toPokemonSlug(query);
+  return ({ slug }: { slug: string }) => slug.includes(searched);
 }

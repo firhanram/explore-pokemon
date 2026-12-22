@@ -21,7 +21,7 @@ function describeList(count: number, query: string, source: PokemonSource) {
   if (source === "custom") {
     return `${formatCount(count)} Pokémon you created.`;
   }
-  return `${formatCount(count)} Pokémon. Search by name or number.`;
+  return `${formatCount(count)} Pokémon. Search by name.`;
 }
 
 export function PokemonListDescription({
@@ -81,9 +81,7 @@ export function PokemonList({
         className="mb-30"
         icon={<SearchX />}
         title={query ? `No Pokémon match “${query}”` : "No Pokémon found"}
-        description={
-          query ? "Check the spelling, or search by number instead." : undefined
-        }
+        description={query ? "Check the spelling and try again." : undefined}
         action={
           query ? (
             <Link

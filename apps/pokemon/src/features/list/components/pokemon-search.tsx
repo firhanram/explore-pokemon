@@ -15,7 +15,7 @@ const inputProps = {
   enterKeyHint: "search",
   variant: "filled",
   "aria-label": "Search Pokémon",
-  placeholder: "Search Pokémon by name or number",
+  placeholder: "Search Pokémon by name",
   autoComplete: "off",
   spellCheck: false,
   wrapperClassName: "w-full sm:w-100",

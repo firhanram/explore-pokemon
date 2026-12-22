@@ -8,13 +8,13 @@ import {
 } from "@/features/list/utils/pokemon-source";
 
 const sources: { value: PokemonSource; label: string }[] = [
-  { value: "all", label: "All" },
+  { value: "original", label: "Original" },
   { value: "custom", label: "Custom" },
 ];
 
 /** Switching source keeps the search and goes back to page 1. */
 export function PokemonSourceChips({
-  source = "all",
+  source = "original",
   query = "",
 }: {
   source?: PokemonSource;

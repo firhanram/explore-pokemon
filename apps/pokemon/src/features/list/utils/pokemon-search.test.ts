@@ -6,20 +6,15 @@ import {
 } from "@/features/list/utils/pokemon-search";
 
 describe("validatePokemonSearch", () => {
-  it.each([
-    "",
-    "pikachu",
-    "Mr. Mime",
-    "Type: Null",
-    "Farfetch'd",
-    "#25",
-    "Flabébé",
-  ])("accepts %j", (query) => {
-    expect(validatePokemonSearch(query)).toBeNull();
-  });
+  it.each(["", "pikachu", "Mr. Mime", "Type: Null", "Farfetch'd", "Flabébé"])(
+    "accepts %j",
+    (query) => {
+      expect(validatePokemonSearch(query)).toBeNull();
+    },
+  );
 
-  it("rejects disallowed characters", () => {
-    expect(validatePokemonSearch("pika!")).toBe(
+  it.each(["pika!", "#25"])("rejects %j", (query) => {
+    expect(validatePokemonSearch(query)).toBe(
       "Use letters, numbers, spaces or hyphens.",
     );
   });
@@ -44,7 +39,7 @@ describe("parsePokemonSearchParam", () => {
 });
 
 describe("createPokemonSearchMatcher", () => {
-  const pokemon = (name: string, id = 0) => ({ name, id });
+  const pokemon = (slug: string) => ({ slug });
 
   it("matches part of the name, ignoring case", () => {
     const matches = createPokemonSearchMatcher("CHU");
@@ -52,7 +47,7 @@ describe("createPokemonSearchMatcher", () => {
     expect(matches(pokemon("bulbasaur"))).toBe(false);
   });
 
-  it("matches display names against PokeAPI slugs", () => {
+  it("ignores accents and display punctuation", () => {
     expect(createPokemonSearchMatcher("Mr. Mime")(pokemon("mr-mime"))).toBe(
       true,
     );
@@ -65,12 +60,5 @@ describe("createPokemonSearchMatcher", () => {
     expect(createPokemonSearchMatcher("Flabébé")(pokemon("flabebe"))).toBe(
       true,
     );
-  });
-
-  it("matches a number against the dex number, ignoring # and leading zeros", () => {
-    const matches = createPokemonSearchMatcher("#025");
-    expect(matches(pokemon("pikachu", 25))).toBe(true);
-    expect(matches(pokemon("eevee", 133))).toBe(false);
-    expect(matches(pokemon("porygon2", 250))).toBe(true);
   });
 });

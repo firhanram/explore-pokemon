@@ -6,25 +6,28 @@ import type {
   PokemonListResponse,
 } from "@/features/list/types/pokemon-list";
 import {
-  type PokemonListItem,
   toCustomPokemonListItem,
   toPokemonListItem,
 } from "@/features/list/utils/pokemon-list-item";
 import { createPokemonSearchMatcher } from "@/features/list/utils/pokemon-search";
 import type { PokemonSource } from "@/features/list/utils/pokemon-source";
 import { getCustomPokemonList } from "@/shared/api/custom-pokemon";
-import { getPokemonId } from "@/shared/utils/pokemon";
 
-/** Larger than the whole Pokédex, so one request returns every entry. */
-const ALL_POKEMON_LIMIT = 100_000;
+type ListRequest = { offset: number; limit: number; query: string };
 
-/** PokeAPI has no search endpoint, so every name is fetched once and filtered here. */
-async function getAllPokemon() {
+/** Larger than the whole list, so one request returns every entry. */
+const ALL_LIMIT = 100_000;
+
+async function fetchOriginalPokemon(
+  offset: number,
+  limit: number,
+): Promise<PokemonListResponse> {
   "use cache";
   cacheLife("days");
 
-  const url = new URL(`${POKEAPI_BASE_URL}/pokemon/`);
-  url.searchParams.set("limit", String(ALL_POKEMON_LIMIT));
+  const url = new URL(`${POKEAPI_BASE_URL}/pokemon`);
+  url.searchParams.set("limit", String(limit));
+  url.searchParams.set("offset", String(offset));
 
   const response = await fetch(url);
   if (!response.ok) {
@@ -32,43 +35,38 @@ async function getAllPokemon() {
       `Failed to fetch Pokémon list: ${response.status} ${response.statusText}`,
     );
   }
-  const { results }: PokemonListResponse = await response.json();
-  return results.map((resource) => ({
-    ...resource,
-    id: getPokemonId(resource.url),
-  }));
+  return response.json();
 }
 
-type ListEntry = {
-  /** The slug, which search matches against. */
-  name: string;
-  id?: number;
-  toItem: () => PokemonListItem;
-};
+/** pokeapi.co has no search, so a search filters the full list, which is cached once for every query. */
+async function getOriginalItems({ offset, limit, query }: ListRequest) {
+  if (!query) {
+    const { count, results } = await fetchOriginalPokemon(offset, limit);
+    return { count, items: results.map(toPokemonListItem) };
+  }
 
-/** Custom Pokémon come first, so a new entry is on page 1 of "All" too. */
-async function getListEntries(source: PokemonSource): Promise<ListEntry[]> {
-  const [custom, pokeapi] = await Promise.all([
-    getCustomPokemonList(),
-    source === "custom" ? [] : getAllPokemon(),
-  ]);
-  return [
-    ...custom.map((pokemon) => ({
-      name: pokemon.slug,
-      toItem: () => toCustomPokemonListItem(pokemon),
-    })),
-    ...pokeapi.map((resource) => ({
-      name: resource.name,
-      id: resource.id,
-      toItem: () => toPokemonListItem(resource),
-    })),
-  ];
+  const { results } = await fetchOriginalPokemon(0, ALL_LIMIT);
+  const matchesQuery = createPokemonSearchMatcher(query);
+  const matches = results.filter(({ name }) => matchesQuery({ slug: name }));
+  return {
+    count: matches.length,
+    items: matches.slice(offset, offset + limit).map(toPokemonListItem),
+  };
+}
+
+async function getCustomItems({ offset, limit, query }: ListRequest) {
+  const all = await getCustomPokemonList();
+  const matches = all.filter(createPokemonSearchMatcher(query));
+  return {
+    count: matches.length,
+    items: matches.slice(offset, offset + limit).map(toCustomPokemonListItem),
+  };
 }
 
 export async function getPokemonList({
   page,
   query = "",
-  source = "all",
+  source = "original",
   limit = DEFAULT_POKEMON_LIST_LIMIT,
 }: {
   page: number;
@@ -76,13 +74,11 @@ export async function getPokemonList({
   source?: PokemonSource;
   limit?: number;
 }): Promise<PokemonListPage> {
-  const all = await getListEntries(source);
-  const matches = query ? all.filter(createPokemonSearchMatcher(query)) : all;
-  const offset = (page - 1) * limit;
-
-  return {
-    count: matches.length,
-    items: matches.slice(offset, offset + limit).map((entry) => entry.toItem()),
-    totalPages: Math.ceil(matches.length / limit),
-  };
+  const getItems = source === "custom" ? getCustomItems : getOriginalItems;
+  const { count, items } = await getItems({
+    offset: (page - 1) * limit,
+    limit,
+    query,
+  });
+  return { count, items, totalPages: Math.ceil(count / limit) };
 }
