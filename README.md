@@ -87,6 +87,8 @@ pnpm install
 pnpm dev
 ```
 
+Every environment variable is optional. To override a default, copy the app's `.env.example` to `.env.local` in the same folder (`apps/pokemon` or `apps/berries`) and edit it.
+
 Then open <http://localhost:3000>; the berries app is at <http://localhost:3000/berries>.
 
 | Command            | What it does                                |
