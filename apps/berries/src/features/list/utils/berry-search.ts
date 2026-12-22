@@ -22,8 +22,8 @@ export function parseBerrySearchParam(value: string | string[] | undefined) {
   return validateBerrySearch(query) === null ? query : "";
 }
 
-/** Matches on the berry's PokeAPI name, so "Cheri Berry" still finds "cheri". */
+/** Matches on the slug, so "Dewdrop Berry" still finds "dewdrop". */
 export function createBerrySearchMatcher(query: string) {
-  const slug = toBerrySlug(query);
-  return ({ name }: { name: string }) => name.includes(slug);
+  const searched = toBerrySlug(query);
+  return ({ slug }: { slug: string }) => slug.includes(searched);
 }

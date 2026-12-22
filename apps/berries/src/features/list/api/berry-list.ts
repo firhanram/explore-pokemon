@@ -6,7 +6,6 @@ import type {
   BerryListResponse,
 } from "@/features/list/types/berry-list";
 import {
-  type BerryListItem,
   toBerryListItem,
   toCustomBerryListItem,
 } from "@/features/list/utils/berry-list-item";
@@ -14,16 +13,21 @@ import { createBerrySearchMatcher } from "@/features/list/utils/berry-search";
 import type { BerrySource } from "@/features/list/utils/berry-source";
 import { getCustomBerryList } from "@/shared/api/custom-berry";
 
-/** Larger than every berry there is, so one request returns them all. */
-const ALL_BERRIES_LIMIT = 10_000;
+type ListRequest = { offset: number; limit: number; query: string };
 
-/** PokeAPI has no search endpoint, so every name is fetched once and filtered here. */
-async function getAllBerries() {
+/** Larger than the whole list, so one request returns every entry. */
+const ALL_LIMIT = 100_000;
+
+async function fetchOriginalBerry(
+  offset: number,
+  limit: number,
+): Promise<BerryListResponse> {
   "use cache";
   cacheLife("days");
 
-  const url = new URL(`${POKEAPI_BASE_URL}/berry/`);
-  url.searchParams.set("limit", String(ALL_BERRIES_LIMIT));
+  const url = new URL(`${POKEAPI_BASE_URL}/berry`);
+  url.searchParams.set("limit", String(limit));
+  url.searchParams.set("offset", String(offset));
 
   const response = await fetch(url);
   if (!response.ok) {
@@ -31,38 +35,38 @@ async function getAllBerries() {
       `Failed to fetch berry list: ${response.status} ${response.statusText}`,
     );
   }
-  const { results }: BerryListResponse = await response.json();
-  return results;
+  return response.json();
 }
 
-type ListEntry = {
-  /** The slug, which search matches against. */
-  name: string;
-  toItem: () => BerryListItem;
-};
+/** pokeapi.co has no search, so a search filters the full list, which is cached once for every query. */
+async function getOriginalItems({ offset, limit, query }: ListRequest) {
+  if (!query) {
+    const { count, results } = await fetchOriginalBerry(offset, limit);
+    return { count, items: results.map(toBerryListItem) };
+  }
 
-/** Custom berries come first, so a new entry is on page 1 of "All" too. */
-async function getListEntries(source: BerrySource): Promise<ListEntry[]> {
-  const [custom, pokeapi] = await Promise.all([
-    getCustomBerryList(),
-    source === "custom" ? [] : getAllBerries(),
-  ]);
-  return [
-    ...custom.map((berry) => ({
-      name: berry.slug,
-      toItem: () => toCustomBerryListItem(berry),
-    })),
-    ...pokeapi.map((resource) => ({
-      name: resource.name,
-      toItem: () => toBerryListItem(resource),
-    })),
-  ];
+  const { results } = await fetchOriginalBerry(0, ALL_LIMIT);
+  const matchesQuery = createBerrySearchMatcher(query);
+  const matches = results.filter(({ name }) => matchesQuery({ slug: name }));
+  return {
+    count: matches.length,
+    items: matches.slice(offset, offset + limit).map(toBerryListItem),
+  };
+}
+
+async function getCustomItems({ offset, limit, query }: ListRequest) {
+  const all = await getCustomBerryList();
+  const matches = all.filter(createBerrySearchMatcher(query));
+  return {
+    count: matches.length,
+    items: matches.slice(offset, offset + limit).map(toCustomBerryListItem),
+  };
 }
 
 export async function getBerryList({
   page,
   query = "",
-  source = "all",
+  source = "original",
   limit = DEFAULT_BERRY_LIST_LIMIT,
 }: {
   page: number;
@@ -70,13 +74,11 @@ export async function getBerryList({
   source?: BerrySource;
   limit?: number;
 }): Promise<BerryListPage> {
-  const all = await getListEntries(source);
-  const matches = query ? all.filter(createBerrySearchMatcher(query)) : all;
-  const offset = (page - 1) * limit;
-
-  return {
-    count: matches.length,
-    items: matches.slice(offset, offset + limit).map((entry) => entry.toItem()),
-    totalPages: Math.ceil(matches.length / limit),
-  };
+  const getItems = source === "custom" ? getCustomItems : getOriginalItems;
+  const { count, items } = await getItems({
+    offset: (page - 1) * limit,
+    limit,
+    query,
+  });
+  return { count, items, totalPages: Math.ceil(count / limit) };
 }

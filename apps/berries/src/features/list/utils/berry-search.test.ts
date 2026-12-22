@@ -37,7 +37,7 @@ describe("parseBerrySearchParam", () => {
 });
 
 describe("createBerrySearchMatcher", () => {
-  const berry = (name: string) => ({ name });
+  const berry = (slug: string) => ({ slug });
 
   it("matches part of the name, ignoring case", () => {
     const matches = createBerrySearchMatcher("ITR");

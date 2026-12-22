@@ -8,13 +8,13 @@ import {
 } from "@/features/list/utils/berry-source";
 
 const sources: { value: BerrySource; label: string }[] = [
-  { value: "all", label: "All" },
+  { value: "original", label: "Original" },
   { value: "custom", label: "Custom" },
 ];
 
 /** Switching source keeps the search and goes back to page 1. */
 export function BerrySourceChips({
-  source = "all",
+  source = "original",
   query = "",
 }: {
   source?: BerrySource;
