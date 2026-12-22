@@ -6,14 +6,17 @@ interface ItemCardProps {
   name: string;
   placeholderIcon: ReactNode;
   image?: ReactNode;
+  /** Shown beside the name, e.g. a favorite button. */
+  action?: ReactNode;
 }
 
-/** Wrap it in a link with the `group` class to get the hover border. */
+/** Put it inside a `group` element, e.g. the link around it, to get the hover border. */
 export function ItemCard({
   number,
   name,
   placeholderIcon,
   image,
+  action,
 }: ItemCardProps) {
   return (
     <article className="flex flex-col gap-3.5 rounded-lg border border-border bg-bg p-3 transition-colors group-hover:border-text-tertiary">
@@ -22,9 +25,12 @@ export function ItemCard({
       </div>
       <div className="flex flex-col gap-2 px-1 pb-1">
         <span className="font-mono text-text-tertiary text-xs">{number}</span>
-        <h2 className="truncate font-semibold text-base text-text-primary">
-          {name}
-        </h2>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="truncate font-semibold text-base text-text-primary">
+            {name}
+          </h2>
+          {action}
+        </div>
       </div>
     </article>
   );
