@@ -15,7 +15,11 @@ export function PageHeader({ title, description, actions }: PageHeaderProps) {
         </h1>
         {description}
       </div>
-      {actions && <div className="flex items-center gap-3">{actions}</div>}
+      {actions && (
+        <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
+          {actions}
+        </div>
+      )}
     </header>
   );
 }
