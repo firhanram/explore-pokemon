@@ -53,6 +53,23 @@ describe("useSearch", () => {
     });
   });
 
+  it("keeps the other params when searching and clearing", () => {
+    navigation.search = "source=custom&q=old&page=3";
+    const { result } = renderSearch();
+
+    act(() => result.current.change("char"));
+    act(() => result.current.submit());
+    expect(navigation.replace).toHaveBeenLastCalledWith(
+      "/list?source=custom&q=char",
+      { scroll: false },
+    );
+
+    act(() => result.current.clear());
+    expect(navigation.replace).toHaveBeenLastCalledWith("/list?source=custom", {
+      scroll: false,
+    });
+  });
+
   it("shows the error and leaves the URL alone for an invalid value", () => {
     const { result } = renderSearch();
 
