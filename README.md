@@ -101,3 +101,17 @@ Then open <http://localhost:3000>; the berries app is at <http://localhost:3000/
 | `pnpm check-types` | Type-check every app and package            |
 
 To run a task for one app or package, use a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters), e.g. `pnpm build --filter=berries`.
+
+## Docker
+
+Runs production builds of both apps, without Node.js or pnpm on your machine:
+
+```sh
+docker compose up --build
+```
+
+Then open <http://localhost:3000>. The berries app is at <http://localhost:3000/berries>; its container has no port of its own on your machine. If port 3000 is taken, pick another one with `POKEMON_PORT=3100 docker compose up --build`.
+
+- One [`Dockerfile`](./Dockerfile) builds either app, chosen with the `APP` build argument.
+- `BERRIES_URL` is a build argument, because Next.js resolves rewrites at build time. Rebuild after changing it.
+- Custom Pokémon, custom berries and favorites are kept in Docker volumes, separate from the `data/` folders `pnpm dev` uses. `docker compose down` keeps them; `docker compose down --volumes` deletes them.
