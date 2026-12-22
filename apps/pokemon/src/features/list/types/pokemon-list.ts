@@ -1,5 +1,5 @@
-import type { PokemonListItem } from "@/features/list/utils/pokemon-list-item";
 import type { NamedApiResource } from "@/shared/types/pokeapi";
+import type { PokemonListItem } from "@/shared/types/pokemon-list-item";
 
 export type PokemonListResponse = {
   count: number;

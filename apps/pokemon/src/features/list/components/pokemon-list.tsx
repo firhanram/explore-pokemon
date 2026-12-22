@@ -3,8 +3,6 @@ import { ErrorState } from "@repo/ui/error-state";
 import { getPageHref, Pagination } from "@repo/ui/pagination";
 import { Plus, SearchX, UserRound, X } from "lucide-react";
 import Link from "next/link";
-import { PokemonCard } from "@/features/list/components/pokemon-card";
-import { PokemonGrid } from "@/features/list/components/pokemon-grid";
 import type { PokemonListPage } from "@/features/list/types/pokemon-list";
 import { POKEMON_SEARCH_PARAM } from "@/features/list/utils/pokemon-search";
 import {
@@ -12,6 +10,8 @@ import {
   type PokemonSource,
   toPokemonSourceParam,
 } from "@/features/list/utils/pokemon-source";
+import { PokemonCard } from "@/shared/components/pokemon-card";
+import { PokemonGrid } from "@/shared/components/pokemon-grid";
 import { formatCount } from "@/shared/utils/pokemon";
 
 function describeList(count: number, query: string, source: PokemonSource) {

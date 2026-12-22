@@ -5,7 +5,7 @@ import { ImageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import type { PokemonListItem } from "@/features/list/utils/pokemon-list-item";
+import type { PokemonListItem } from "@/shared/types/pokemon-list-item";
 
 export function PokemonCard({ pokemon }: { pokemon: PokemonListItem }) {
   // Some alternate forms have no official artwork; fall back to the placeholder.

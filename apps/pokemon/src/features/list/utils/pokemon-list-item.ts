@@ -1,5 +1,6 @@
 import type { CustomPokemon } from "@/shared/types/custom-pokemon";
 import type { NamedApiResource } from "@/shared/types/pokeapi";
+import type { PokemonListItem } from "@/shared/types/pokemon-list-item";
 import {
   formatDexNumber,
   formatPokemonName,
@@ -8,15 +9,6 @@ import {
   getPokemonHref,
   getPokemonId,
 } from "@/shared/utils/pokemon";
-
-export type PokemonListItem = {
-  key: string;
-  name: string;
-  /** The dex number, or "Custom" for a Pokémon the user added. */
-  label: string;
-  artworkUrl: string | null;
-  href: string;
-};
 
 export function toPokemonListItem({
   name,

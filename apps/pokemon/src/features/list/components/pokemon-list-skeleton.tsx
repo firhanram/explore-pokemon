@@ -1,7 +1,7 @@
 import { ItemCardSkeleton } from "@repo/ui/item-card";
 import { Skeleton } from "@repo/ui/skeleton";
-import { PokemonGrid } from "@/features/list/components/pokemon-grid";
 import { DEFAULT_POKEMON_LIST_LIMIT } from "@/features/list/constants";
+import { PokemonGrid } from "@/shared/components/pokemon-grid";
 
 export function PokemonListDescriptionSkeleton() {
   return <Skeleton className="mt-2 h-3.5 w-95 max-w-full" />;
