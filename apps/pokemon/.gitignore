@@ -35,5 +35,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# custom Pokémon saved from the add page
+# custom and favorite Pokémon saved at runtime
 /data/

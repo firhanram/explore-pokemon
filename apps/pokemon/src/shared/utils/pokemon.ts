@@ -1,7 +1,7 @@
 /** Highest base stat any Pokémon can have; a full bar means this value. */
 export const MAX_BASE_STAT = 255;
 
-const ARTWORK_BASE_URL =
+export const ARTWORK_BASE_URL =
   "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
 
 /** PokeAPI list entries have no id field; it is the last path segment of `url`. */
