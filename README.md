@@ -59,6 +59,7 @@ Current features:
 | `pokemon` | `detail` | `/pokemon/[name]` | One Pokémon: artwork, types, abilities, base stats; rendered on the server, with skeleton, not-found and error states |
 | `pokemon` | `detail` | `/pokemon/custom/[identifier]` | One custom Pokémon, looked up by its slug in the JSON library, marked Custom |
 | `pokemon` | `add`   | `/add`     | Add a Pokémon (name, one or two types, up to three abilities, base stats): TanStack Form validated in the browser and again in a server action (zod schema plus a name check against PokeAPI and the custom library); works without JavaScript; saved to `apps/pokemon/data/custom-pokemon.json` (git-ignored; override with `CUSTOM_POKEMON_FILE`) |
+| `pokemon` | `favorites` | `/favorites` | Favorite Pokémon, newest first, each with a button to remove it. The bookmark button on every Pokémon card adds or removes a favorite; saved to `apps/pokemon/data/favorite-pokemons.json` (git-ignored; override with `FAVORITE_POKEMON_FILE`) |
 | `berries` | `list`  | `/berries` | Berry library: rendered on the server, Original / Custom chips and search that work as in the Pokémon list, numbered pagination, skeleton and error states |
 | `berries` | `detail` | `/berries/[name]` | One berry: sprite, properties, held effect, flavor profile, Natural Gift; with skeleton, not-found and error states |
 | `berries` | `detail` | `/berries/custom/[identifier]` | One custom berry, looked up by its slug in the JSON library, marked Custom |
