@@ -54,11 +54,11 @@ Current features:
 
 | App       | Feature | Route      | What it does                    |
 | --------- | ------- | ---------- | ------------------------------- |
-| `pokemon` | `list`  | `/`        | Pokémon library: rendered on the server, numbered pagination via `?page=`, All / Custom chips via `?source=custom` (custom Pokémon are listed first under All), skeleton and error states |
+| `pokemon` | `list`  | `/`        | Pokémon library: rendered on the server, numbered pagination via `?page=`, Original / Custom chips via `?source=custom`, search via `?q=`: Original pages with PokeAPI's `limit` and `offset`, and searches by filtering the cached full list by name, because pokeapi.co has no search, Custom filters the JSON library by name, skeleton and error states |
 | `pokemon` | `detail` | `/pokemon/[name]` | One Pokémon: artwork, types, abilities, base stats; rendered on the server, with skeleton, not-found and error states |
 | `pokemon` | `detail` | `/pokemon/custom/[identifier]` | One custom Pokémon, looked up by its slug in the JSON library, marked Custom |
 | `pokemon` | `add`   | `/add`     | Add a Pokémon (name, one or two types, up to three abilities, base stats): TanStack Form validated in the browser and again in a server action (zod schema plus a name check against PokeAPI and the custom library); works without JavaScript; saved to `apps/pokemon/data/custom-pokemon.json` (git-ignored; override with `CUSTOM_POKEMON_FILE`) |
-| `berries` | `list`  | `/berries` | Berry library: rendered on the server, search via `?q=`, numbered pagination, skeleton and error states |
+| `berries` | `list`  | `/berries` | Berry library: rendered on the server, Original / Custom chips and search that work as in the Pokémon list, numbered pagination, skeleton and error states |
 | `berries` | `detail` | `/berries/[name]` | One berry: sprite, properties, held effect, flavor profile, Natural Gift; with skeleton, not-found and error states |
 | `berries` | `add`   | `/berries/add` | Add a berry (name, firmness, size and growth, effect trigger and text, five flavor potencies, Natural Gift type and power): validated the same way as the Pokémon add page, with a PokeAPI name check; works without JavaScript; nothing is persisted yet |
 
