@@ -1,7 +1,7 @@
 import { buttonClassName } from "@repo/ui/button";
 import { PageHeader } from "@repo/ui/page-header";
 import { getPageHref, parsePageParam } from "@repo/ui/pagination";
-import { Plus } from "lucide-react";
+import { Bookmark, Plus } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -29,6 +29,7 @@ import {
   parsePokemonSourceParam,
   toPokemonSourceParam,
 } from "@/features/list/utils/pokemon-source";
+import { getFavoritePokemonKeys } from "@/shared/api/favorite-pokemon";
 
 async function readListParams(searchParams: PageProps<"/">["searchParams"]) {
   const params = await searchParams;
@@ -52,7 +53,10 @@ async function PokemonListSourceChips({ searchParams }: PageProps<"/">) {
 
 async function PokemonListResults({ searchParams }: PageProps<"/">) {
   const { page, query, source } = await readListParams(searchParams);
-  const list = await getPokemonList({ page, query, source });
+  const [list, favoriteKeys] = await Promise.all([
+    getPokemonList({ page, query, source }),
+    getFavoritePokemonKeys(),
+  ]);
 
   if (page > list.totalPages && list.totalPages > 0) {
     redirect(
@@ -69,6 +73,7 @@ async function PokemonListResults({ searchParams }: PageProps<"/">) {
       pageSize={DEFAULT_POKEMON_LIST_LIMIT}
       query={query}
       source={source}
+      favoriteKeys={favoriteKeys}
     />
   );
 }
@@ -88,6 +93,13 @@ export default function Home(props: PageProps<"/">) {
             <Suspense fallback={<PokemonSearchFallback />}>
               <PokemonSearch />
             </Suspense>
+            <Link
+              href="/favorites"
+              className={`${buttonClassName("secondary")} shrink-0`}
+            >
+              <Bookmark aria-hidden />
+              <span className="sr-only sm:not-sr-only">Favorites</span>
+            </Link>
             <Link href="/add" className={`${buttonClassName()} shrink-0`}>
               <Plus aria-hidden />
               Add Pokémon

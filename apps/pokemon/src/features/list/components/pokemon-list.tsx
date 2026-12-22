@@ -46,6 +46,7 @@ type PokemonListProps = {
   pageSize: number;
   query: string;
   source: PokemonSource;
+  favoriteKeys: ReadonlySet<string>;
 };
 
 export function PokemonList({
@@ -54,6 +55,7 @@ export function PokemonList({
   pageSize,
   query,
   source,
+  favoriteKeys,
 }: PokemonListProps) {
   const { count, items, totalPages } = list;
   const sourceParams = { [POKEMON_SOURCE_PARAM]: toPokemonSourceParam(source) };
@@ -106,7 +108,10 @@ export function PokemonList({
       <PokemonGrid>
         {items.map((pokemon) => (
           <li key={pokemon.key}>
-            <PokemonCard pokemon={pokemon} />
+            <PokemonCard
+              pokemon={pokemon}
+              isFavorite={favoriteKeys.has(pokemon.key)}
+            />
           </li>
         ))}
       </PokemonGrid>
