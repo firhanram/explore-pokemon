@@ -1,0 +1,31 @@
+services:
+  pokemon:
+    build:
+      context: .
+      args:
+        APP: pokemon
+        BERRIES_URL: http://berries:3001
+    ports:
+      - "${POKEMON_PORT:-3000}:3000"
+    volumes:
+      - pokemon-data:/app/apps/pokemon/data
+    depends_on:
+      - berries
+    init: true
+    restart: unless-stopped
+
+  berries:
+    build:
+      context: .
+      args:
+        APP: berries
+    environment:
+      PORT: 3001
+    volumes:
+      - berries-data:/app/apps/berries/data
+    init: true
+    restart: unless-stopped
+
+volumes:
+  pokemon-data:
+  berries-data:
